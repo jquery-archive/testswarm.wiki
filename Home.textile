@@ -53,6 +53,8 @@ If you are a casual user of some open source JavaScript libraries and wish to he
 * If you encounter any problems please 
 * Connect to the swarm "submit a bug report":http://github.com/jeresig/testswarm/issues.
 
+Don't be alarmed if you don't see any tests to run. Tests are submitted whenever a commit occurs - and depending upon the number of clients connected - tests may be pushed to you infrequently.
+
 h1. Setting Up Your Own Swarm
 
 At this time "TestSwarm.com":http://testswarm.com/ is provided as a service (and demonstration of the code base) to a few popular, open source, JavaScript libraries. If you wish to use TestSwarm for your own projects you'll need to set up your own swarm installation. It's assumed that you already have a JavaScript project that has a test suite associated with it.
