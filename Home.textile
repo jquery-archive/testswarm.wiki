@@ -86,7 +86,7 @@ For a number of corporations Selenium may already suit your needs (especially if
 
 h2. JSTestDriver and Other Browser Launchers
 
-There are many other browser launching tools (such as "Waitr":http://wtr.rubyforge.org/) but all of them suffer from the same problems as above - and frequently with even less support for advanced features like continuous integration.
+There are many other browser launching tools (such as "Watir":http://wtr.rubyforge.org/) but all of them suffer from the same problems as above - and frequently with even less support for advanced features like continuous integration.
 
 h2. Server-Side Test Running
 
