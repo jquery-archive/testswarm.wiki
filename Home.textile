@@ -2,15 +2,19 @@
 
 TestSwarm provides distributed continuous integration testing for JavaScript. It was initially created by "John Resig":http://ejohn.org/ as a tool to support the "jQuery project":http://jquery.com and has since moved to become an official "Mozilla Labs":http://labs.mozilla.com/ project.
 
-h1. Impetus
-
 Much of the reasoning behind the original creation of TestSwarm is explained in the following:
 * "JavaScript Testing Does Not Scale":http://ejohn.org/blog/javascript-testing-does-not-scale/
 * and in the "following recorded presentation":http://ejohn.org/blog/jsconf-talk-games-performance-testswarm/
 
-h1. Goal
-
 The primary goal of TestSwarm is to take the complicated, and time-consuming, process of running JavaScript test suites in multiple browsers and to grossly simplify it. It achieves this goal by providing all the tools necessary for creating a continuous integration workflow for your JavaScript project.
+
+The ultimate result of TestSwarm is a page that looks like this:
+
+!http://farm4.static.flickr.com/3500/3723002475_d628e85afb.jpg!
+
+It shows source control commits (going vertically) by browser (going horizontally). 'Green' results are 100% passing, 'Red' results have at least one failure, 'Black' results include a critical error, and 'Grey' results have yet to be run. The above page should be possible for any project that has a populated JavaScript test suite.
+
+"TestSwarm.com":http://testswarm.com/ is provided as a service (and demonstration of the code base) to a few popular, open source, JavaScript libraries (including jQuery, YUI, Dojo, MooTools, and Prototype). If you wish to use TestSwarm for your own project please follow the instructions below.
 
 h1. Architecture
 
