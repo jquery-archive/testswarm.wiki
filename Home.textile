@@ -2,6 +2,8 @@
 
 TestSwarm provides distributed continuous integration testing for JavaScript. It was initially created by "John Resig":http://ejohn.org/ as a tool to support the "jQuery project":http://jquery.com and has since moved to become an official "Mozilla Labs":http://labs.mozilla.com/ project.
 
+bq. *NOTE:* TestSwarm is currently in an Alpha state. Critical problems may arise during the alpha tests that result in lost data, disconnected clients, and other un-desirable effects. Please keep this in mind while participating in the alpha test.
+
 Much of the reasoning behind the original creation of TestSwarm is explained in the following:
 * "JavaScript Testing Does Not Scale":http://ejohn.org/blog/javascript-testing-does-not-scale/
 * and in the "following recorded presentation":http://ejohn.org/blog/jsconf-talk-games-performance-testswarm/
