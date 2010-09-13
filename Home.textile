@@ -1,1 +1,12 @@
-Welcome to the testcloud wiki!
+
+h1. Architecture
+
+The architecture is as follows:
+* There's a central server which clients connect to and to which jobs are submitted.
+* A client is an instance of the test runner loaded in a browser. One user (e.g. 'john') can run multiple clients - and even multiple clients within a single browser. For example you could open 5 tabs in Firefox 3 each with a view of the test runner and would have 5 clients connected.
+* The test runner is very simple. It pings the server every 30 seconds asking for a new test suite to run. If there is one it executes it and then submits the results back to the server. If there isn't it just goes back to sleep and waits.
+* A job is a collection of two things: test suites and browsers. When you submit a job you specify which test suites you wish to run (it may
+only be one test suite - but in the case of jQuery I break apart the main suite into individual sub-suites for convenience) and which browsers you wish to run against.
+* This ends up generating a bunch of 'runs' (a run is one specific browser running one specific test suite). A run can be executed multiple times (the minimum is once). For example you could say "Make sure this suite is run at least 5 times in Firefox 3."
+
+Essentially, the server just acts as a giant queue. Jobs (with suites and browsers) come in and get pushed onto the queue, clients are constantly pinging the server asking for new test suite to run, when a suite is found the client executes it and the results are brought back to the server and aggregated. 
