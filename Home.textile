@@ -1,3 +1,14 @@
+TestSwarm provides distributed continuous integration testing for JavaScript in over 35 browsers on 5 platforms.
+
+h1. Impetus
+
+Much of the reasoning behind the original creation of TestSwarm is explained in the following:
+* "JavaScript Testing Does Not Scale":http://ejohn.org/blog/javascript-testing-does-not-scale/
+* and in the "following recorded presentation":http://ejohn.org/blog/jsconf-talk-games-performance-testswarm/
+
+h1. Goal
+
+The primary goal of TestSwarm is to take the complicated, and time-consuming, process of running JavaScript test suites in multiple browsers and to grossly simplify it. It achieves this goal by providing all the tools necessary for creating a continuous integration workflow for your JavaScript project.
 
 h1. Architecture
 
@@ -10,3 +21,14 @@ only be one test suite - but in the case of jQuery I break apart the main suite 
 * This ends up generating a bunch of 'runs' (a run is one specific browser running one specific test suite). A run can be executed multiple times (the minimum is once). For example you could say "Make sure this suite is run at least 5 times in Firefox 3."
 
 Essentially, the server just acts as a giant queue. Jobs (with suites and browsers) come in and get pushed onto the queue, clients are constantly pinging the server asking for new test suite to run, when a suite is found the client executes it and the results are brought back to the server and aggregated. 
+
+h1. How Can I Help?
+
+* Connect to the swarm
+* Submit bugs
+* Download the code and set up your own swarm
+
+h1. Setting Up Your Own Swarm
+
+* Already have a test suite
+* Install guide
