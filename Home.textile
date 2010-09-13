@@ -30,7 +30,18 @@ The architecture is as follows:
 only be one test suite - but in the case of jQuery I break apart the main suite into sub-suites for convenience and parallelization) and which browsers you wish to run against.
 * This ends up generating a bunch of 'runs' (a run is one specific browser running one specific test suite). A run can be executed multiple times (the minimum is once). For example a project could say "Make sure this suite is run at least 5 times in Firefox 3."
 
-Essentially, the server just acts as a giant queue. Jobs (with suites and browsers) come in and get pushed onto the queue, clients are constantly pinging the server asking for new test suites to run, when a suite is found the client executes it and the results are brought back to the server and aggregated. 
+Essentially, the server just acts as a giant queue. Jobs (with suites and browsers) come in and get pushed onto the queue, clients are constantly pinging the server asking for new test suites to run, when a suite is found the client executes it and the results are brought back to the server and aggregated.
+
+h2. Result correction.
+
+An important aspect of TestSwarm is its ability to proactively correct bad results coming in from clients. As any web developer knows: Browsers are surprisingly unreliable (inconsistent results, browser bugs, network issues, etc.). Here are a few of the things that TestSwarm does to try and generate reliable results:
+* If a client loses its internet connection or otherwise stops responding its dead results will be automatically cleaned up by the swarm.
+* If a client is unable to communicate with the central server it'll repeatedly re-attempt to connect (even going so far as to reload the page in an attempt to clear up any browser-born issues).
+* The client has a global timeout to watch for test suites that are uncommunicative.
+* The client has the ability to watch for individual test timeouts, allowing for partial results to be submitted back to the server.
+* Bad results submitted by clients (e.g. ones with errors, failures, or other timeouts) are automatically re-run in new clients in an attempt to arrive at a passing state (the number of times in which the test is re-run is determined by the submitter of the job).
+
+All together these strategies help the swarm to be quite resilient to misbehaving browsers, flaky internet connections, or even poorly-written test suites.
 
 h1. How Can I Help?
 
@@ -54,3 +65,5 @@ To get a swarm up and running you'll need to observe the following steps:
 # At this point you should be able to start pushing test suites to your swarm and allowing clients to connect and run tests.
 
 If you have any questions, or encounter any problems, please feel free to discuss them on the "Google Group":http://groups.google.com/group/testswarm or submit a bug to the "bug tracker":http://github.com/jeresig/testswarm/issues.
+
+h1. How is TestSwarm Different From...
