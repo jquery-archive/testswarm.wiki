@@ -1,4 +1,6 @@
-TestSwarm provides distributed continuous integration testing for JavaScript in over 35 browsers on 5 platforms.
+!http://testswarm.com/images/testswarm_logo_wordmark.png!
+
+TestSwarm provides distributed continuous integration testing for JavaScript. It was initially created by "John Resig":http://ejohn.org/ as a tool to support the "jQuery project":http://jquery.com and has since moved to become an official "Mozilla Labs":http://labs.mozilla.com/ project.
 
 h1. Impetus
 
