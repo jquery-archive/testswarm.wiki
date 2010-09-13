@@ -51,8 +51,7 @@ If you are a casual user of some open source JavaScript libraries and wish to he
 * To start, you should "create an account":http://testswarm.com/signup/ on "TestSwarm.com":http://testswarm.com/
 * Then, you should connect to the swarm (you'll see a link in the page header providing more information).
 * You can open your run page in as many tabs and in as many browsers as you wish. The more browsers you open it in, the more resources you'll be providing to the swarm.
-* If you encounter any problems please 
-* Connect to the swarm "submit a bug report":http://github.com/jeresig/testswarm/issues.
+* If you encounter any problems please connect to the swarm and "submit a bug report":http://github.com/jeresig/testswarm/issues.
 
 Don't be alarmed if you don't see any tests to run. Tests are submitted whenever a commit occurs - and depending upon the number of clients connected - tests may be pushed to you infrequently.
 
