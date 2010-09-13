@@ -10,6 +10,8 @@ Much of the reasoning behind the original creation of TestSwarm is explained in 
 
 The primary goal of TestSwarm is to take the complicated, and time-consuming, process of running JavaScript test suites in multiple browsers and to grossly simplify it. It achieves this goal by providing all the tools necessary for creating a continuous integration workflow for your JavaScript project.
 
+A walkthrough of TestSwarm.com is available "on Vimeo":http://www.vimeo.com/6281121.
+
 The ultimate result of TestSwarm is a page that looks like this:
 
 !http://farm4.static.flickr.com/3500/3723002475_d628e85afb.jpg!
