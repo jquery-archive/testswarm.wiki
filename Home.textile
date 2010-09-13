@@ -86,8 +86,6 @@ For a number of corporations Selenium may already suit your needs (especially if
 
 h2. JSTestDriver and Other Browser Launchers
 
-"JSTestDriver":http://code.google.com/p/js-test-driver/ has many of the same shortcomings as Selenium, although is is structured a little bit differently. Namely, JSTestDriver doesn't provide any ability to distribute test suites to many machines but, in exchanged, it has better IDE (Eclipse) and continuous integration support.
-
 There are many other browser launching tools (such as "Waitr":http://wtr.rubyforge.org/) but all of them suffer from the same problems as above - and frequently with even less support for advanced features like continuous integration.
 
 h2. Server-Side Test Running
