@@ -51,7 +51,7 @@ If you are a casual user of some open source JavaScript libraries and wish to he
 * To start, you should "create an account":http://testswarm.com/signup/ on "TestSwarm.com":http://testswarm.com/
 * Then, you should connect to the swarm (you'll see a link in the page header providing more information).
 * You can open your run page in as many tabs and in as many browsers as you wish. The more browsers you open it in, the more resources you'll be providing to the swarm.
-* If you encounter any problems please connect to the swarm and "submit a bug report":http://github.com/jeresig/testswarm/issues.
+* If you encounter any problems please connect to the swarm and "submit a bug report":http://github.com/jquery/testswarm/issues.
 
 Don't be alarmed if you don't see any tests to run. Tests are submitted whenever a commit occurs - and depending upon the number of clients connected - tests may be pushed to you infrequently.
 
@@ -60,7 +60,7 @@ h1. Setting Up Your Own Swarm
 At this time "TestSwarm.com":http://testswarm.com/ is provided as a service (and demonstration of the code base) to a few popular, open source, JavaScript libraries. If you wish to use TestSwarm for your own projects you'll need to set up your own swarm installation. It's assumed that you already have a JavaScript project that has a test suite associated with it.
 
 To get a swarm up and running you'll need to observe the following steps:
-# "Download the source code":http://github.com/jeresig/testswarm/tree/master and follow the installation guide. TestSwarm requires PHP and MySQL and makes use of Apache rewrite rules. To configure the browser list you'll need to edit the browsers in the useragents db table (unfortunately there isn't a good UI for it yet).
+# "Download the source code":http://github.com/jquery/testswarm/tree/master and follow the installation guide. TestSwarm requires PHP and MySQL and makes use of Apache rewrite rules. To configure the browser list you'll need to edit the browsers in the useragents db table (unfortunately there isn't a good UI for it yet).
 # To start pushing tests into your swarm you'll need to set up a script to automatically send in new commits (if that's how you chose to submit new jobs). Some sample scripts can be seen in the 'scripts' directory. The provided scripts work with both SVN and Git. If you have a post-commit hook you can run the script at that time - or perhaps hooked to a cron job.
 # You can also submit jobs manually through a web interface - but it's doubtful that this will be immediately useful (scripts are much preferred). http://testswarm.com/?state=addjob
 # TestSwarm comes with support for the following test frameworks built in (with more to come): QUnit (jQuery), UnitTestJS (Prototype), JSSpec (MooTools), JSUnit, Selenium, and Dojo Objective Harness.
@@ -69,7 +69,7 @@ To get a swarm up and running you'll need to observe the following steps:
 # Note that in order to submit a job you'll need an AUTH token. You can get this by looking in the users db table for the specific user that you're submitting jobs under.
 # At this point you should be able to start pushing test suites to your swarm and allowing clients to connect and run tests.
 
-If you have any questions, or encounter any problems, please feel free to discuss them on the "Google Group":http://groups.google.com/group/testswarm or submit a bug to the "bug tracker":http://github.com/jeresig/testswarm/issues.
+If you have any questions, or encounter any problems, please feel free to discuss them on the "Google Group":http://groups.google.com/group/testswarm or submit a bug to the "bug tracker":http://github.com/jquery/testswarm/issues.
 
 h1. How is TestSwarm Different From...
 
