@@ -6,7 +6,7 @@ Strings should always use double-quotes instead of single-quotes. This makes inl
 The exception is echo'ing of HTML strings which use single quotes (and double-quotes for HTML attributes).
 
 ## Naming
-Use lowerCamelCase when naming functions or variables.
+Use lowerCamelCase when naming functions or variables. For functions this is helpful to distinguish between php native functions and ours (since php's are always lower_underscored). For example `getRealIpAddr`.
 
 ### Globals
 Global variable names should start with "swarm" for consistency. Also makes it easy to see where a global is used and where a variable is supposed to be local.
