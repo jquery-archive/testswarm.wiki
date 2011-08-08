@@ -1,0 +1,1 @@
+[jQuery Core Style Guidelines](http://docs.jquery.com/JQuery_Core_Style_Guidelines) apply unless otherwise noted.
