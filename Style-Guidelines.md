@@ -13,5 +13,6 @@ For functions lowerCamelCase is helpful to distinguish between php native functi
 
 Verb phrases are preferred for class methods: use `getPageText()` or `isAwesome()` instead of `pageText()` or `awesome()`.
 
+
 ### Globals
 Global variable names should start with "swarm" for consistency. Also makes it easy to see where a global is used and where a variable is supposed to be local.
