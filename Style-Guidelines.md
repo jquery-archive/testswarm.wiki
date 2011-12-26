@@ -9,8 +9,6 @@ The exception is echo'ing of HTML strings which use single quotes (and double-qu
 Use lowerCamelCase when naming functions or variables.
 
 ### Functions
-For functions lowerCamelCase is helpful to distinguish between php native functions and ours (since php's are always lower_underscored). For example `getRealIpAddr`.
-
 Verb phrases are preferred for class methods: use `getPageText()` or `isAwesome()` instead of `pageText()` or `awesome()`.
 
 ### Globals
