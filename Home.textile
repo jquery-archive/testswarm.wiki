@@ -1,4 +1,4 @@
-!http://testswarm.com/images/testswarm_logo_wordmark.png!
+!http://swarm.jquery.org/images/testswarm_logo_wordmark.png!
 
 TestSwarm provides distributed continuous integration testing for JavaScript. It was initially created by "John Resig":http://ejohn.org/ as a tool to support the "jQuery project":http://jquery.com and has since moved to become an official "Mozilla Labs":http://labs.mozilla.com/ project.
 
@@ -10,7 +10,7 @@ Much of the reasoning behind the original creation of TestSwarm is explained in 
 
 The primary goal of TestSwarm is to take the complicated, and time-consuming, process of running JavaScript test suites in multiple browsers and to grossly simplify it. It achieves this goal by providing all the tools necessary for creating a continuous integration workflow for your JavaScript project.
 
-A walkthrough of TestSwarm.com is available "on Vimeo":http://www.vimeo.com/6281121.
+A walkthrough of TestSwarm is available "on Vimeo":http://www.vimeo.com/6281121.
 
 The ultimate result of TestSwarm is a page that looks like this:
 
@@ -18,7 +18,7 @@ The ultimate result of TestSwarm is a page that looks like this:
 
 It shows source control commits (going vertically) by browser (going horizontally). 'Green' results are 100% passing, 'Red' results have at least one failure, 'Black' results include a critical error, and 'Grey' results have yet to be run. The above page should be possible for any project that has a populated JavaScript test suite.
 
-"TestSwarm.com":http://testswarm.com/ is provided as a service (and demonstration of the code base) to a few popular, open source, JavaScript libraries (including jQuery, YUI, Dojo, MooTools, and Prototype). If you wish to use TestSwarm for your own project please follow the instructions below.
+"TestSwarm":http://swarm.jquery.org/ is provided as a service (and demonstration of the code base) to a few popular, open source, JavaScript libraries (including jQuery, YUI, Dojo, MooTools, and Prototype). If you wish to use TestSwarm for your own project please follow the instructions below.
 
 h1. Architecture
 
@@ -46,9 +46,9 @@ All together these strategies help the swarm to be quite resilient to misbehavin
 
 h1. How Can I Help?
 
-If you are a casual user of some open source JavaScript libraries and wish to help them generate high-quality test results for their project then TestSwarm is the perfect way to get involved. Right now TestSwarm.com is open for alpha testing.
+If you are a casual user of some open source JavaScript libraries and wish to help them generate high-quality test results for their project then TestSwarm is the perfect way to get involved. Right now TestSwarm is open for alpha testing.
 
-* To start, you should "create an account":http://testswarm.com/signup/ on "TestSwarm.com":http://testswarm.com/
+* To start, you should "create an account":http://swarm.jquery.org/signup/ on "swarm.jquery.org":http://swarm.jquery.org/
 * Then, you should connect to the swarm (you'll see a link in the page header providing more information).
 * You can open your run page in as many tabs and in as many browsers as you wish. The more browsers you open it in, the more resources you'll be providing to the swarm.
 * If you encounter any problems please connect to the swarm and "submit a bug report":http://github.com/jquery/testswarm/issues.
@@ -57,12 +57,12 @@ Don't be alarmed if you don't see any tests to run. Tests are submitted whenever
 
 h1. Setting Up Your Own Swarm
 
-At this time "TestSwarm.com":http://testswarm.com/ is provided as a service (and demonstration of the code base) to a few popular, open source, JavaScript libraries. If you wish to use TestSwarm for your own projects you'll need to set up your own swarm installation. It's assumed that you already have a JavaScript project that has a test suite associated with it.
+At this time "TestSwarm":http://swarm.jquery.org/ is provided as a service (and demonstration of the code base) to a few popular, open source, JavaScript libraries. If you wish to use TestSwarm for your own projects you'll need to set up your own swarm installation. It's assumed that you already have a JavaScript project that has a test suite associated with it.
 
 To get a swarm up and running you'll need to observe the following steps:
 # "Download the source code":http://github.com/jquery/testswarm/tree/master and follow the installation guide. TestSwarm requires PHP and MySQL and makes use of Apache rewrite rules. To configure the browser list you'll need to edit the browsers in the useragents db table (unfortunately there isn't a good UI for it yet).
 # To start pushing tests into your swarm you'll need to set up a script to automatically send in new commits (if that's how you chose to submit new jobs). Some sample scripts can be seen in the 'scripts' directory. The provided scripts work with both SVN and Git. If you have a post-commit hook you can run the script at that time - or perhaps hooked to a cron job.
-# You can also submit jobs manually through a web interface - but it's doubtful that this will be immediately useful (scripts are much preferred). http://testswarm.com/?state=addjob
+# You can also submit jobs manually through a web interface - but it's doubtful that this will be immediately useful (scripts are much preferred). http://swarm.jquery.org/?state=addjob
 # TestSwarm comes with support for the following test frameworks built in (with more to come): QUnit (jQuery), UnitTestJS (Prototype), JSSpec (MooTools), JSUnit, Selenium, and Dojo Objective Harness.
 # An important point that's noted in the example scripts is that in order for a suite to run you'll need to add in a single script tag. That tag points back to the /js/inject.js script on the TestSwarm server - this injection script allows the test suite to capture and communicate with TestSwarm itself. If you're using any of the already-integrated test suites (noted previously) then you're off to the races - otherwise you'll need to build in support for your own suite (how to do this is noted below, and shown in /js/inject.js).
 # To add your own test suite in you'll need to add in an HTML serialization hook, overriding @window.TestSwarm.serialize@. Additionally, when the test suite is completed you'll need to call @window.TestSwarm.submit@ with the total number of failures, errors, and total number of tests run. Optionally you can call @window.TestSwarm.heartbeat()@ after every test completes to provide better test timeouts.
