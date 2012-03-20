@@ -16,3 +16,38 @@ Verb phrases are preferred for class methods: use `getPageText()` or `isAwesome(
 
 ### Globals
 Global variable names should start with "swarm" for consistency. Also makes it easy to see where a global is used and where a variable is supposed to be local.
+
+## Operators
+
+### if, else
+
+Use `elseif` not `else if`. They have [subtly different meanings](http://php.net/elseif):
+
+```php
+// This:
+if( $foo == 'bar' ) {
+        echo 'Hello world';
+} else if( $foo == 'Bar' ) {
+        echo 'Hello world';
+} else if( $baz == $foo ) {
+        echo 'Hello baz';
+} else {
+        echo 'Eh?';
+}
+ 
+// Is actually equivalent to:
+if( $foo == 'bar' ) {
+        echo 'Hello world';
+} else {
+        if( $foo == 'Bar' ) {
+                echo 'Hello world';
+        } else  {
+                if( $baz == $foo ) {
+                        echo 'Hello baz';
+                } else {
+                        echo 'Eh?';
+                }
+        }
+}
+```
+And the latter has poorer performance.
