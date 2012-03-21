@@ -21,30 +21,30 @@ Global variable names should start with "swarm" for consistency. Also makes it e
 
 ### if, else
 
-Use `elseif` not `else if`. They have [subtly different meanings](http://php.net/elseif):
+Contrary to JavaScript, PHP has a dedicated syntax for `elseif`. Please use that instead of `else if`. They have [subtly different meanings](http://php.net/elseif):
 
 <!-- actually PHP but Github-wiki doesn't support that yet, js looks pretty good -->
  
 ```javascript
-// This:
-if( $foo == 'bar' ) {
+// This code using "else if":
+if ( $foo == 'bar' ) {
         echo 'Hello world';
-} else if( $foo == 'Bar' ) {
+} else if ( $foo == 'Bar' ) {
         echo 'Hello world';
-} else if( $baz == $foo ) {
+} else if ( $baz == $foo ) {
         echo 'Hello baz';
 } else {
         echo 'Eh?';
 }
  
-// Is actually equivalent to:
-if( $foo == 'bar' ) {
+// Is actually interpreted as (missing curly braces inserted):
+if ( $foo == 'bar' ) {
         echo 'Hello world';
 } else {
-        if( $foo == 'Bar' ) {
+        if ( $foo == 'Bar' ) {
                 echo 'Hello world';
         } else  {
-                if( $baz == $foo ) {
+                if ( $baz == $foo ) {
                         echo 'Hello baz';
                 } else {
                         echo 'Eh?';
