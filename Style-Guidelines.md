@@ -23,7 +23,9 @@ Global variable names should start with "swarm" for consistency. Also makes it e
 
 Use `elseif` not `else if`. They have [subtly different meanings](http://php.net/elseif):
 
-```php
+<!-- actually PHP but Github-wiki doesn't support that yet, js looks pretty good -->
+ 
+```javascript
 // This:
 if( $foo == 'bar' ) {
         echo 'Hello world';
@@ -50,4 +52,5 @@ if( $foo == 'bar' ) {
         }
 }
 ```
+
 And the latter has poorer performance.
