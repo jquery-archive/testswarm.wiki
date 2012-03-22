@@ -4,16 +4,10 @@ Everywhere (from init):
 
 * `$swarmInstallDir` (string)
 This is the absolute path of the directory where the TestSwarm install is located in the file system.
-* `$swarmConfig` (associative array)
-Contains all [settings](#wiki-Settings).
-* `$swarmDB` (Database)
-* `$swarmRequest` (WebRequest)
+* `$swarmContext` (TestSwarmContext)
+Instance of the main context class which initiates everything else as needed and ensures they are aware of the to other instances and can reach each other via the context parent. Also makes testing easier as there is no dependency on global variables.
 
-Only on index.php:
-
-* `$swarmBrowser` (BrowserInfo)
-
-Only on usersession pages:
+Only on usersession pages (soon to be deprecated and removed):
 
 * `$username` (string)
 * `$user_id` (int)
@@ -31,3 +25,5 @@ It's not required to define all settings in `testswarm.ini`. Only the ones you n
 ### Database
 
 ### WebRequest
+
+### TestSwarmContext
