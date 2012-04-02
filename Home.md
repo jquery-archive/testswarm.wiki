@@ -72,7 +72,7 @@ To get a swarm up and running you'll need to observe the following steps:
 1. Note that in order to submit a job you'll need an AUTH token. You can get this by looking in the users db table for the specific user that you're submitting jobs under.
 1. At this point you should be able to start pushing test suites to your swarm and allowing clients to connect and run tests.
 
-If you have any questions, or encounter any problems, please feel free to discuss them on the [Google Group](http://groups.google.com/group/testswarm) or submit a bug to our [issue tracker](http://github.com/jquery/testswarm/issues).
+If you have any questions, or encounter any problems, please feel free to contact us via [IRC](http://webchat.freenode.net/?channels=jquery-dev) (#jquery-dev on irc.freenode.net) or to submit a bug report to our [issue tracker](http://github.com/jquery/testswarm/issues).
 
 ## How is TestSwarm Different From...
 
