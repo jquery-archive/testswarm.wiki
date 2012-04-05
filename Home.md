@@ -20,7 +20,7 @@ It shows source control commits (going vertically) by browser (going horizontall
 
 From top to bottom, the structure is as follows
 * A TestSwarm install has a number of authorized accounts. These are called "users" or "projects"
-* Projects have a timeline consisting of jobs. An example of a job would for example be "jquery:master #5ffa3ea7eea3fd9848fb5833e3306d390672a3e2" in project "jquery".
+* Projects have a timeline consisting of jobs. An example of a job would for example be "`jquery:master #5ffa3ea7eea3fd9848fb5833e3306d390672a3e2`" in project "`jquery`".
 * Jobs contain two mappings:
 ** Runs: Every run represents a module that needs to be tested for a job. For example "selectors" or "attributes" are example of runs in a typical jQuery core test job.
 * Browsers: Every job has a set of browsers that it needs to validate against. TestSwarm will distribute all runs of a job to those browsers only.
