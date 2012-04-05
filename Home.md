@@ -4,6 +4,17 @@ TestSwarm provides distributed continuous integration testing for JavaScript. It
 
 > **NOTE:** Although TestSwarm is in use in some very large environments already, it is still in a relatively early stage. Changes in the software may or may not maintain backwards compatibility. Please keep this in mind when using the TestSwarm software.
 
+### Get started
+* [Installer README](https://github.com/jquery/testswarm/blob/master/README.md)
+* [Submit jobs README](https://github.com/jquery/testswarm/blob/master/scripts/addjob/README.md)
+
+
+### Further reading / watching
+
+* [JavaScript Testing Does Not Scale](http://ejohn.org/blog/javascript-testing-does-not-scale/), post by John Resig (20 March 2009)
+* [Games, Performance, TestSwarm](http://ejohn.org/blog/jsconf-talk-games-performance-testswarm/), 3-part JSConf talk by John Resig (30 June 2009)
+* [Test Swarm Walkthrough](http://www.vimeo.com/6281121), video on Vimeo by John Resig (26 August 2009)
+
 ## Philosophy
 
 The primary goal of TestSwarm is to take the complicated, and time-consuming, process of running JavaScript test suites in multiple browsers and to grossly simplify it. It achieves this goal by providing all the tools necessary for creating a continuous integration workflow for your JavaScript project.
@@ -68,9 +79,3 @@ There are many other browser launching tools (such as [Watir](http://wtr.rubyfor
 ### Server-Side Test Running
 
 A popular alternative to the process of launching browsers and running test suites is that of running tests in headless instances of browsers (or in browser simulations, like in Rhino). All of these suffer from a critical problem: At a fundamental level you are no longer running tests in an actual browser - and the results can no longer be guaranteed to be identical to an actual browser. Unfortunately nothing can truly replace the experience of running actual code in a real browser.
-
-## Further reading / watching
-
-* [JavaScript Testing Does Not Scale](http://ejohn.org/blog/javascript-testing-does-not-scale/), post by John Resig (20 March 2009)
-* [Games, Performance, TestSwarm](http://ejohn.org/blog/jsconf-talk-games-performance-testswarm/), 3-part JSConf talk by John Resig (30 June 2009)
-* [Test Swarm Walkthrough](http://www.vimeo.com/6281121), video on Vimeo by John Resig (26 August 2009)
