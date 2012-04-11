@@ -50,7 +50,8 @@ function fooBar( baz, quux ) {
 ```
 Example for PHP:
 
-```php
+<!-- actually PHP but Github-wiki doesn't support that highlight format yet, js looks pretty good -->
+```javascript
 	/**
 	 * @param $context TestSwarmContext
 	 * @param $userAgent string: The raw User-Agent string.
@@ -70,7 +71,7 @@ Example for PHP:
 
 Contrary to JavaScript, PHP has a dedicated syntax for `elseif`. Please use that instead of `else if`. They have [subtly different meanings](http://php.net/elseif):
 
-<!-- actually PHP but Github-wiki doesn't support that yet, js looks pretty good -->
+<!-- actually PHP but Github-wiki doesn't support that highlight format yet, js looks pretty good -->
  
 ```javascript
 // This code using "else if":
