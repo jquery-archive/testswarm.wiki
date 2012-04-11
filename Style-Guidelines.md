@@ -23,7 +23,7 @@ For both PHP and JavaScript the Doxygen documentation style is used.
 
 Annotations in use:
 
-* `@param varName varType: description` function argument<br>the description is optional. The varName should start with $ in PHP. Primitive types in PHP should be lowercase and class names in their normal form (`string`, `int`, `bool`, `array`, `TestSwarmContext`, ..), in JavaScript they should match the constructor names (`String`, `Number`, 'Boolean`, `Array`, `jQuery`, ..).
+* `@param varName varType: description` function argument<br>the description is optional. The varName should start with $ in PHP. Primitive types in PHP should be lowercase and class names in their normal form (`string`, `int`, `bool`, `array`, `TestSwarmContext`, ..), in JavaScript they should match the constructor names (`String`, `Number`, `Boolean`, `Array`, `jQuery`, ..).
 * `@return varType: description` function return value
 * `@var varName varType: description` PHP class member. Descriptions like "public" or "static" need not be put in the descriptions since those keywords should be right underneath this line in the actual member definition.
 * `@since softwareVersion` Since when something has been added to the software. Should mostly only be used on a file-level and for global functions. If multiple classes exist in a single file or if individual methods are added to a class later on, then the `@since` should be added to those methods individually as well. Otherwise they inherit from the file-wide annotations.
