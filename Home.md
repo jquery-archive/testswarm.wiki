@@ -4,7 +4,7 @@ TestSwarm provides distributed continuous integration testing for JavaScript. It
 
 <a href="http://i.imgur.com/82an1.png" target="_blank"><img align="right" src="http://i.imgur.com/82an1.png" width="450" alt="" title="Screenshot of a TestSwarm HomePage"></a>
 ### Get started
-* [Installer README](https://github.com/jquery/testswarm/blob/master/README.md)
+* [Installer README](https://github.com/jquery/testswarm#readme)
 * [Submit jobs README](https://github.com/jquery/testswarm/blob/master/scripts/addjob/README.md)
 * [API Guide](https://github.com/jquery/testswarm/wiki/API)
 * _[more wiki pages](https://github.com/jquery/testswarm/wiki/_pages)_
