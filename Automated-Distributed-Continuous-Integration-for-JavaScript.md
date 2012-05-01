@@ -9,7 +9,7 @@ Summary of used technologies:
 * [node-testswarm](https://github.com/jzaefferer/node-testswarm)
 * [node-browserstack](https://github.com/scottgonzalez/node-browserstack)
 * [testwarm-browserstack](https://github.com/clarkbox/testswarm-browserstack)
-* [node-grunt](https://github.com/cowboy/grunt)
+* [grunt](https://github.com/cowboy/grunt)
 
 ## Prerequisites
 The following prerequisites are assumed to be installed already (this document does not cover setting that up, these software packages have their own manuals):
