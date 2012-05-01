@@ -26,7 +26,7 @@ Note that using Jenkins and BrowserStack is not a requirement for a working cont
 
 Likewise using BrowserStack is not required. There are alternatives (check out [this StackOverflow post](http://stackoverflow.com/a/10387902/319266)), but those may or may not have an API that allows automatic starting and terminating of browsers. You can also populate your swarm manually by crowdsourcing it. If you can rely on that, go for it (and that's free, whereas BrowserStack (or other cloudbased solutions) may not be free).
 
-## Static clone)
+## Static clone
 
 Due to the asynchronous nature of TestSwarm it is important that tests are ran on a static copy of your source code, fixed on the version that it should be testing. Depending on your project there can be a few ways to do this. Here is an example for jQuery UI and MediaWiki.
 
