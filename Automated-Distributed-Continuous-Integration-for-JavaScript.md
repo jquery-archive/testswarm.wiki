@@ -17,7 +17,7 @@ The following prerequisites are assumed to be installed already (this document d
  * Create an account for your project in TestSwarm, and take note of the authToken for that account.
 * Install [Jenkins](http://jenkins-ci.org/)<br>with the following plugins: <small>(depending on your repository you may need different ones)</small>
  * GitHub
-* Account at BrowserStack (required to use the [http://www.browserstack.com/automated-browser-testing-api BrowserStack API])
+* Account at BrowserStack (required to use the [BrowserStack API](http://www.browserstack.com/automated-browser-testing-api))
 
 Note that using Jenkins and BrowserStack is not a requirement for a working continuous integration environment with TestSwarm. TestSwarm itself is (although basic) a fine continuous integration framework on its own. If you prefer to use TestSwarm (instead of Jenkins) as the central manager of your workflow that is also possible. In that case you will have to find a different way to trigger jobs. For example you could write your own script (e.g. ran from cron) that checks your incoming source of commits (Self-hosted Git or SVN repo, GitHub, Gerrit, ..) and take care of copying the source at the current revision into a static directory and submit jobs from there.
 
