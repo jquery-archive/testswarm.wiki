@@ -1,4 +1,4 @@
-_Just getting started with TestSwarm? Check out the [README](https://github.com/jquery/testswarm#readme) and [wiki pages](https://github.com/jquery/testswarm/wiki/Home)._
+_Just getting started with TestSwarm? Check out the [README](https://github.com/jquery/testswarm#readme) and [wiki pages](https://github.com/jquery/testswarm/wiki/Home) first._
 
 This document describes how **TestSwarm** can be used in a large scale testing environment. Features:
 * Fully **automated submissions of jobs** to TestSwarm
