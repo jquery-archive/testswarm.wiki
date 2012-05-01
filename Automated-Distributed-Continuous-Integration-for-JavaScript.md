@@ -26,15 +26,11 @@ Note that using Jenkins and BrowserStack is not a requirement for a working cont
 
 Likewise using BrowserStack is not required. There are alternatives (check out [this StackOverflow post](http://stackoverflow.com/a/10387902/319266)), but those may or may not have an API that allows automatic starting and terminating of browsers. You can also populate your swarm manually by crowdsourcing it. If you can rely on that, go for it (and that's free, whereas BrowserStack (or other cloudbased solutions) may not be free).
 
-## Build and submit with Grunt
-
-_todo_ (grunt.js)
-
-### Static clone
+## Static clone)
 
 Due to the asynchronous nature of TestSwarm it is important that tests are ran on a static copy of your source code, fixed on the version that it should be testing. Depending on your project there can be a few ways to do this. Here is an example for jQuery UI and MediaWiki.
 
-#### jQuery UI
+### jQuery UI
 [jQuery UI](http://jqueryui.com/) only contains static files (static, e.g. there are no PHP files that are executed on-request by the webserver). So making a static copy is fairy simple. All we do is copy the repository clone directory (except for the `.git` directory) into another directory that is named after the current commit ID.
 
 The following is a simplified version of the script that jQuery uses on http://swarm.jquery.org/ for making static clones of their git repositories before each build:
@@ -71,7 +67,7 @@ cd $dest
 find . -maxdepth 1 -ctime +31 | grep -v master | xargs rm -rf
 ```
 
-#### MediaWiki
+### MediaWiki
 
 If your project is more of a web application that contains PHP files and requires actually being "installed" in order to run the test suite, then this example (based on [MediaWIki](https://www.mediawiki.org/)) may be more helpful. MediaWiki is maintained in a Git repository managed by a Gerrit install at the [Wikimedia Foundation](https://www.wikimedia.org/). All commits are reviewed and tested before being merged into master. More about that:
 * [Gerrit Code Review](https://code.google.com/p/gerrit/)
