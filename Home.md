@@ -1,5 +1,3 @@
-![TestSwarm logo](http://swarm.jquery.org/images/testswarm_logo_wordmark.png)
-
 TestSwarm provides distributed continuous integration testing for JavaScript. It was originally created by [John Resig](http://ejohn.org/) as a basic tool to support unit testing of the [jQuery JavaScript library](http://jquery.com). It was later moved to become an official [Mozilla Labs](http://labs.mozilla.com/) and has since moved again to become a [jQuery](http://jquery.org/) project.
 
 > **NOTE:** Although TestSwarm is in use in some very large environments already, it is still in a relatively early stage. Changes in the software may or may not maintain backwards compatibility. Please keep this in mind when using the TestSwarm software.
