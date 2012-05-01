@@ -2,7 +2,7 @@ TestSwarm provides distributed continuous integration testing for JavaScript. It
 
 > **NOTE:** Although TestSwarm is in use in some very large environments already, it is still in a relatively early stage. Changes in the software may or may not maintain backwards compatibility. Please keep this in mind when using the TestSwarm software.
 
-<a href="http://i.imgur.com/82an1.png" target="_blank"><img align="right" src="http://i.imgur.com/82an1.png" width="450" alt="" title="Screenshot of a TestSwarm HomePage"></a>
+<a href="http://i.imgur.com/Fl6hw.png" target="_blank"><img align="right" src="http://i.imgur.com/Fl6hw.png" width="450" alt="" title="Screenshot of a TestSwarm HomePage"></a>
 ### Get started
 * [Installer README](https://github.com/jquery/testswarm#readme)
 * [Submit jobs README](https://github.com/jquery/testswarm/blob/master/scripts/addjob/README.md)
@@ -21,11 +21,20 @@ TestSwarm provides distributed continuous integration testing for JavaScript. It
 
 The primary goal of TestSwarm is to take the complicated, and time-consuming, process of running JavaScript test suites in multiple browsers and to grossly simplify it. It achieves this goal by providing all the tools necessary for creating a continuous integration workflow for your JavaScript project.
 
-The ultimate result of TestSwarm is a page that looks like this:
+The ultimate result of TestSwarm are the project pages and job pages.
 
-![TestSwarm project page](http://farm4.static.flickr.com/3500/3723002475_d628e85afb.jpg)
+Project page:
+![TestSwarm Project page](http://i.imgur.com/HuBAo.png)
 
-It shows source control commits (going vertically) by browser (going horizontally). 'Green' results are 100% passing, 'Red' results have at least one failure, 'Black' results include a critical error, and 'Grey' results have yet to be run.
+It shows source control commits (going vertically) by browser (going horizontally). 'Green' indicates the runs were are 100% passing, 'Red' indicates a failure, and 'Grey' means the runs are scheduled awaiting run
+
+For more details on the individual jobs in a project, click the job title in the first column.
+
+Job page:
+
+![TestSwarm Job page](http://i.imgur.com/3iRVZ.png)
+
+This shows all individual runs of the job (going vertically) by browser. To view the run results of a completed run, click the "run results" icon inside the colored cell.
 
 ## Architecture
 
