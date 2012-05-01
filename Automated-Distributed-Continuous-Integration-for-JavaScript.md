@@ -106,7 +106,7 @@ git fetch
 /srv/swarm.jquery.org/checkout-sha.sh ${GIT_COMMIT}
 ```
  * Execute shell<br>This executes the "testswarm" task as defined in `grunt.js` ([jquery-ui example](https://github.com/jquery/jquery-ui/blob/master/grunt.js#L338)). This task uses the `node-testswarm` module to create a request to the TestSwarm installation and creates a new job, using the current Jenkins build as the target. `testswarm-config.json` is not related to the `node-testswarm` module but used by jquery-ui's grunt.js to not hardcode or publish the private authTokens.
-```
+```bash
 grunt --no-color testswarm:${GIT_COMMIT}:/srv/swarm.jquery.org/testswarm-config.json
 ```
 * Post-build Actions
@@ -123,3 +123,16 @@ grunt --no-color testswarm:${GIT_COMMIT}:/srv/swarm.jquery.org/testswarm-config.
 
 #### GitHub Web Hook
  * [x] Manually manage hook URLs
+
+## Cron
+
+Last but not least there are a few things that should happen frequently but have no other place to go. Those are put into crontab.
+
+### BrowserStack
+
+```cron
+*/2 * * * * /srv/swarm.jquery.org/tools/testswarm-browserstack.run.sh > /dev/null 2>&1
+```
+
+For more about that, check out https://github.com/clarkbox/testswarm-browserstack/ :
+* [testswarm-browserstack.run-sample.sh](https://github.com/clarkbox/testswarm-browserstack/blob/master/testswarm-browserstack.run-sample.sh)
