@@ -140,3 +140,5 @@ Using the [BrowserStack API](https://github.com/browserstack/api) and the [TestS
 ```cron
 */2 * * * * /path/to/testswarm-browserstack/testswarm-browserstack.run.sh > /dev/null 2>&1
 ```
+
+With just that, every 2 minutes the testswarm-browserstack module will query the TestSwarm API to see which browsers have pending runs, query the BrowserStack API with your credentials and check which browsers are running. Then it will terminate no longer needed browsers, and where not already, start additional browsers to join the swarm.
