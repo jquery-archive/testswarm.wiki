@@ -130,9 +130,13 @@ Last but not least there are a few things that should happen frequently but have
 
 ### BrowserStack
 
-```cron
-*/2 * * * * /srv/swarm.jquery.org/tools/testswarm-browserstack.run.sh > /dev/null 2>&1
-```
+Using the [BrowserStack API](https://github.com/browserstack/api) and the [TestSwarm API](https://github.com/jquery/testswarm/wiki/API) it becomes very easy to keep an eye on the swarm and see which browsers are needed, and fill the swarm with the appropriate browsers by instantly creating new virtual machines with the correct OS/browser/browser-version combination and pointing the browser to the TestSwarm run page. This last sentence sounds like a lot of work, but it couldn't be simpler with the BrowserStack API and the [testswarm-browserstack](https://github.com/clarkbox/testswarm-browserstack/) module.
 
-For more about that, check out https://github.com/clarkbox/testswarm-browserstack/ :
-* [testswarm-browserstack.run-sample.sh](https://github.com/clarkbox/testswarm-browserstack/blob/master/testswarm-browserstack.run-sample.sh)
+* Install this module ([readme](https://github.com/clarkbox/testswarm-browserstack#readme))
+* Make a copy of [testswarm-browserstack.run-sample.sh](https://github.com/clarkbox/testswarm-browserstack/blob/master/testswarm-browserstack.run-sample.sh) as `testswarm-browserstack.run.sh`
+* Fill in the variables (swarm location, swarm run page, browserstack credentials)
+* Add to crontab:
+
+```cron
+*/2 * * * * /path/to/testswarm-browserstack/testswarm-browserstack.run.sh > /dev/null 2>&1
+```
