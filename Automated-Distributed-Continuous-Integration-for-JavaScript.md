@@ -8,7 +8,7 @@ This document describes how **TestSwarm** can be used in a large scale testing e
 Summary of used technologies:
 * [node-testswarm](https://github.com/jzaefferer/node-testswarm)
 * [node-browserstack](https://github.com/scottgonzalez/node-browserstack)
-* [testwarm-browserstack](https://github.com/jzaefferer/testswarm-browserstack)
+* [testwarm-browserstack](https://github.com/clarkbox/testswarm-browserstack)
 * [node-grunt](https://github.com/cowboy/grunt)
 
 ## Prerequisites
