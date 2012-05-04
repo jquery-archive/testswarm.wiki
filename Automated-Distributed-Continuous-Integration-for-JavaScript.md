@@ -27,8 +27,8 @@ Note that none of these are claimed to be the "ultimate" tool. They all have alt
 
 For example:
 * Jenkins: It is not required for a working continuous integration environment with TestSwarm. TestSwarm itself is (although basic) a fine continuous integration framework on its own. If you prefer to use TestSwarm (instead of Jenkins) as the central manager of your workflow that is also possible. In that case you will have to find a different way to trigger jobs. For example you could write your own script (e.g. ran from crontab) that checks your incoming source of commits (Self-hosted Git or SVN repo, GitHub, Gerrit, ..) and take care of copying the source at the current revision into a [static directory](#h-static_clone) and submit jobs from there.
-* BrowserStack: There are alternatives (check out [this StackOverflow post](http://stackoverflow.com/a/10387902/319266)), but those may or may not have an API that allows automatic starting and terminating of browsers. You can also populate your swarm manually by crowdsourcing it. If you can rely on that, go for it (and that's free, whereas BrowserStack (or other cloudbased solutions) may not be free).
-* QUnit: QUnit is developed and used by all jQuery projects and many other projects as well. TestSwarm also supports [other frameworks](https://github.com/jquery/testswarm/tree/master/scripts/addjob#test-suite-runs)
+* BrowserStack: There are alternatives (check out [this StackOverflow post](http://stackoverflow.com/a/10387902/319266)), but those may or may not have an API that allows automatic starting and terminating of browsers. You can also populate your swarm manually by crowdsourcing it. If you can rely on that, go for it (and that's free, whereas cloudbased solutions like BrowserStack usually aren't).
+* QUnit: Developed and used by all jQuery projects and many other projects as well. However, TestSwarm also supports [various other frameworks](https://github.com/jquery/testswarm/tree/master/scripts/addjob#test-suite-runs).
 
 <a name="h-static_clone"></a>
 ## Static clone
