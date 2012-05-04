@@ -159,3 +159,7 @@ The end result is as follows (note that this workflow is beyond theory, it is th
  * node-testswarm detects there are no more pending runs for this job, gets the job runresults and marks the Jenkins build as completed and set the Jenkins build status to passed (or failed)
  * Any registered hooks will be ran (notification to irc, a comment on the merge-request with stats, etc.)
 1. **Repeat** :)
+
+== Notes ===
+
+* Running QUnit from grunt requires installing phantomjs ([read more](https://github.com/cowboy/grunt/blob/master/docs/faq.md#why-does-grunt-complain-that-phantomjs-isnt-installed))
