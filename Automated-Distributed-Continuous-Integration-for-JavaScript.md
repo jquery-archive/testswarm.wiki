@@ -144,8 +144,8 @@ Using the [BrowserStack API](https://github.com/browserstack/api) and the [TestS
 ```
 
 With just that, every 2 minutes the testswarm-browserstack module will query the TestSwarm API to see which browsers have pending runs, query the BrowserStack API with your credentials and check which browsers are running. Then it will terminate no longer needed browsers, and where not already, start additional browsers to join the swarm.
-
-## End result <a name="h-end_result"></a>
+<a name="h-end_result"></a>
+## End result
 The [used software](#p-techsum) are independent but work really well when put together. This guide is fairly in-depth, but with a little luck you'll be able to set it up in no-time.
 
 The end result is as follows (note that this workflow is beyond theory, it is the reality for most jQuery projects right now!)
