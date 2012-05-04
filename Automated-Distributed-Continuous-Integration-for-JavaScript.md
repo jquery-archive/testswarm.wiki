@@ -5,11 +5,13 @@ This document describes how **TestSwarm** can be used in a large scale testing e
 * The **swarm is automatically populated** with browser clients
 * Events can be used to create additional **post-build actions** (such as IRC notifications).
 
-Summary of used technologies:
+<a name="p-techsum"></a>Summary of used technologies
 * [node-testswarm](https://github.com/jzaefferer/node-testswarm)
 * [node-browserstack](https://github.com/scottgonzalez/node-browserstack)
 * [testwarm-browserstack](https://github.com/clarkbox/testswarm-browserstack)
 * [grunt](https://github.com/cowboy/grunt)
+
+**TL;DR: &rarr; Check out the [End result](#h-end_result).**
 
 ## Prerequisites
 The following prerequisites are assumed to be installed already (this document does not cover setting that up, these software packages have their own manuals):
@@ -142,3 +144,18 @@ Using the [BrowserStack API](https://github.com/browserstack/api) and the [TestS
 ```
 
 With just that, every 2 minutes the testswarm-browserstack module will query the TestSwarm API to see which browsers have pending runs, query the BrowserStack API with your credentials and check which browsers are running. Then it will terminate no longer needed browsers, and where not already, start additional browsers to join the swarm.
+
+## End result <a name="h-end_result"></a>
+The [used software](#p-techsum) are independent but work really well when put together. This guide is fairly in-depth, but with a little luck you'll be able to set it up in no-time.
+
+The end result is as follows (note that this workflow is beyond theory, it is the reality for most jQuery projects right now!)
+
+1. **Commit**<br>Someone pushes a commit to the repository <small>(or in the case of a system based on GitHub pull-request or Gerrit merge-request, even when someone sends a patch)</small>
+1. **Build**<br>Jenkins will pick up on it and start a build ([example](http://swarm.jquery.org:8080/job/QUnit/114/)) and going through the steps ([example])(http://swarm.jquery.org:8080/job/QUnit/114/console):
+ * Execute any necessary building steps and/or run local tests (e.g. lint or qunit)
+ * Submit job to TestSwarm (with node-testswarm)
+ * Meanwhile, the cron testswarm-browserstack command will keep querying TestSwarm API and start up missing browsers and let them join the swarm, and stop no longer needed virtual machines.
+ * Meanwhile, TestSwarm keeps distributing pending runs to the swarm clients, which send results back through the TestSwarm API with AJAX
+ * node-testswarm detects there are no more pending runs for this job, gets the job runresults and marks the Jenkins build as completed and set the Jenkins build status to passed (or failed)
+ * Any registered hooks will be ran (notification to irc, a comment on the merge-request with stats, etc.)
+1. **Repeat** :)
