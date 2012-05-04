@@ -5,11 +5,10 @@ This document describes how **TestSwarm** can be used in a large scale testing e
 * The **swarm is automatically populated** with browser clients
 * Events can be used to create additional **post-build actions** (such as IRC notifications).
 
-<a name="p-techsum"></a>Summary of used technologies
-* [node-testswarm](https://github.com/jzaefferer/node-testswarm)
-* [node-browserstack](https://github.com/scottgonzalez/node-browserstack)
-* [testwarm-browserstack](https://github.com/clarkbox/testswarm-browserstack)
-* [grunt](https://github.com/cowboy/grunt)
+<a name="p-techsum"></a>
+Main frameworks: [TestSwarm](https://github.com/jquery/testswarm), [Jenkins](http://jenkins-ci.org/), [QUnit](https://github.com/jquery/qunit)
+
+Utilities: [node-testswarm](https://github.com/jzaefferer/node-testswarm), [node-browserstack](https://github.com/scottgonzalez/node-browserstack), [testwarm-browserstack](https://github.com/clarkbox/testswarm-browserstack), [grunt](https://github.com/cowboy/grunt)
 
 **TL;DR: &rarr; Check out the [End result](#h-end_result).**
 
@@ -17,17 +16,21 @@ This document describes how **TestSwarm** can be used in a large scale testing e
 The following prerequisites are assumed to be installed already (this document does not cover setting that up, these software packages have their own manuals):
 * Install [jQuery TestSwarm](https://github.com/jquery/testswarm) (obviously)
  * Create an account for your project in TestSwarm, and take note of the authToken for that account.
-* Install [Jenkins](http://jenkins-ci.org/)<br>with the following plugins: <small>(depending on your repository you may need different ones)</small>
+* Install [Jenkins](http://jenkins-ci.org/)<br>with the following plugins: <small>(depending on your application and development workflow you may need different ones)</small>
  * [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin)
  * [Github Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Github+Plugin)
  * [Instant Messaging Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Instant+Messaging+Plugin)
  * [IRC Plugin](https://wiki.jenkins-ci.org/display/JENKINS/IRC+Plugin)
 * Account at BrowserStack (required to use the [BrowserStack API](http://www.browserstack.com/automated-browser-testing-api))
 
-Note that using Jenkins and BrowserStack is not a requirement for a working continuous integration environment with TestSwarm. TestSwarm itself is (although basic) a fine continuous integration framework on its own. If you prefer to use TestSwarm (instead of Jenkins) as the central manager of your workflow that is also possible. In that case you will have to find a different way to trigger jobs. For example you could write your own script (e.g. ran from cron) that checks your incoming source of commits (Self-hosted Git or SVN repo, GitHub, Gerrit, ..) and take care of copying the source at the current revision into a static directory and submit jobs from there.
+Note that none of these are claimed to be the "ultimate" tool. They all have alternatives and competitors.
 
-Likewise using BrowserStack is not required. There are alternatives (check out [this StackOverflow post](http://stackoverflow.com/a/10387902/319266)), but those may or may not have an API that allows automatic starting and terminating of browsers. You can also populate your swarm manually by crowdsourcing it. If you can rely on that, go for it (and that's free, whereas BrowserStack (or other cloudbased solutions) may not be free).
+For example:
+* Jenkins: It is not required for a working continuous integration environment with TestSwarm. TestSwarm itself is (although basic) a fine continuous integration framework on its own. If you prefer to use TestSwarm (instead of Jenkins) as the central manager of your workflow that is also possible. In that case you will have to find a different way to trigger jobs. For example you could write your own script (e.g. ran from crontab) that checks your incoming source of commits (Self-hosted Git or SVN repo, GitHub, Gerrit, ..) and take care of copying the source at the current revision into a [static directory](#h-static_clone) and submit jobs from there.
+* BrowserStack: There are alternatives (check out [this StackOverflow post](http://stackoverflow.com/a/10387902/319266)), but those may or may not have an API that allows automatic starting and terminating of browsers. You can also populate your swarm manually by crowdsourcing it. If you can rely on that, go for it (and that's free, whereas BrowserStack (or other cloudbased solutions) may not be free).
+* QUnit: QUnit is developed and used by all jQuery projects and many other projects as well. TestSwarm also supports [other frameworks](https://github.com/jquery/testswarm/tree/master/scripts/addjob#test-suite-runs)
 
+<a name="h-static_clone"></a>
 ## Static clone
 
 Due to the asynchronous nature of TestSwarm it is important that tests are ran on a static copy of your source code, fixed on the version that it should be testing. Depending on your project there can be a few ways to do this. Here is an example for jQuery UI and MediaWiki.
