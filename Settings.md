@@ -22,7 +22,7 @@ The `_html` or `_text` suffix indicates whether it is outputted as-is or html-es
 
 
 ## Web Settings
-***NOTE***: Settings under section "general" are publicly retrievable through `api.php?action=info`.
+***NOTE***: Settings under section "web" are publicly retrievable through `api.php?action=info`.
 
 Settings for the web front-end (index.php)
 
@@ -33,7 +33,7 @@ Settings for the web front-end (index.php)
 
 
 ## Client settings
-***NOTE***: Settings under section "general" are publicly retrievable through `api.php?action=info`.
+***NOTE***: Settings under section "client" are publicly retrievable through `api.php?action=info`.
 
 ***NOTE***: These are publicly exported on the Run page. When clients request new tests from API they also refresh the client settings. So updating these values affects all connected clients as well.
 
