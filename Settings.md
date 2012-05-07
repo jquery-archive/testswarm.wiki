@@ -52,6 +52,11 @@ Settings for the web front-end (index.php)
 * `storage.cacheDir`: Which directory to use for caching. Should be readable/writeable and not executable from the web. Either outside the web root or protected by a restriction from `.htaccess`. As convenience "`$1`" will be replaced with the value of `$swarmInstallDir`.
 
 
+## BrowserSets
+* `browserSets.default`: Used for promotion on the home page of TestSwarm. Contains the the current, previous and next versions of all browsers (with the exception of IE and iOS).
+* `browserSets.currentDesktop`: The latest stable versions of desktop browsers.
+
+
 ## Debugging
 * `debug.showExceptionDetails` (boolean): Wether to show exceptions in HTML output. By default Uncaught exceptions will be handled by PHP and cause a PHP Fatal error. Depending on your server settings these usually result in the request being aborted and the browser is given a HTTP 500 Internal Server Error (blank page unless [`display_errors`](http://www.php.net/manual/en/errorfunc.configuration.php#ini.display-errors) is on). TestSwarm catches these on a high level, and setting this to `true` will output the exception details.
 * `debug.phpErrorReporting` (boolean): If enabled, php errors of all levels will be shown. Note that will allow PHP to output E_NOTICE and E_WARN errors in unexpected places and cause invalid HTML or distorted pages.
