@@ -26,7 +26,7 @@ The `_html` or `_text` suffix indicates whether it is outputted as-is or html-es
 
 Settings for the web front-end (index.php)
 
-* `web.server`: The server address including protocol and (if needed) the port. No trailing slash. When set to `false` (default), `init.php` will do a basic attempt to guess the right value. If urls are broken in your install, make sure to set this correctly.
+* `web.server`: The server address including protocol and (if needed) the port. No trailing slash. When set to `null` (default), `init.php` will do a basic attempt to guess the right value. If urls are broken in your install, make sure to set this correctly.
 * `web.contextpath`: The context path is the prefix (starting at the domain name root) used to access resources from the browser.  Make sure to also update `.htaccess` with the correct RewriteBase. Should be the absolute path from the root (e.g. `"/"`, or `"/testswarm/"`).
 * `web.title`: Name for this TestSwarm instance. Will be used in the header of the site.
 * `web.ajaxUpdateInterval`: Number of seconds to wait between AJAX refreshes in web interface (such as the run results table on the Job page).
