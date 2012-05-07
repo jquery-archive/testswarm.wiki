@@ -53,6 +53,8 @@ Settings for the web front-end (index.php)
 
 
 ## BrowserSets
+***NOTE***: You can add your own custom browserSets in your own config file. 
+
 * `browserSets.default`: Used for promotion on the home page of TestSwarm. Contains the the current, previous and next versions of all browsers (with the exception of IE and iOS).
 * `browserSets.currentDesktop`: The latest stable versions of desktop browsers.
 
