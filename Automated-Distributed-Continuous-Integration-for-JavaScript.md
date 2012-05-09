@@ -154,7 +154,7 @@ The [used programs](#p-techsum) are independent but work really well when put to
 The end result is as follows (note that this workflow is beyond theory, it is the reality for most jQuery projects right now!)
 
 1. **Commit**<br>Someone pushes a commit to the repository <small>(or in the case of a system based on GitHub pull-request or Gerrit merge-request, even when someone sends a patch)</small>
-1. **Build**<br>Jenkins will pick up on it and start a build ([example](http://swarm.jquery.org:8080/job/QUnit/114/)) and going through the steps ([example](http://swarm.jquery.org:8080/job/QUnit/114/console)):
+1. **Build**<br>Jenkins will pick up on it and start a build ([example](http://swarm.jquery.org:8080/job/QUnit/114/)) and goes through the steps ([example](http://swarm.jquery.org:8080/job/QUnit/114/console)):
  * Execute any necessary building steps and/or run local tests (e.g. lint or qunit)
  * Submit job to TestSwarm (with node-testswarm)
  * Meanwhile, the cron testswarm-browserstack command will keep querying TestSwarm API and start up missing browsers and let them join the swarm, and stop no longer needed virtual machines.
