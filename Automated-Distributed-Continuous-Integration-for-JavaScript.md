@@ -36,22 +36,21 @@ For example:
 Due to the asynchronous nature of TestSwarm it is important that tests are ran on a static copy of your source code, fixed on the version that it should be testing. Depending on your project there can be a few ways to do this. Here is an example for jQuery UI and MediaWiki.
 
 ### jQuery UI
-[jQuery UI](http://jqueryui.com/) only contains static files (static, e.g. there are no PHP files that are executed on-request by the webserver). So making a static copy is fairy simple. All we do is copy the repository clone directory (except for the `.git` directory) into another directory that is named after the current commit ID.
+[jQuery UI](http://jqueryui.com/) only contains static files (static, e.g. there are no PHP files that are executed on-request by the webserver and no database installation needed). So making a static copy for this is very simple. All we do is copy the repository clone directory (except for the `.git` directory) into another directory that is named after the current commit ID.
 
-The following is a simplified version of the script that jQuery uses on http://swarm.jquery.org/ for making static clones of their git repositories before each build:
+The following is a generic version of the script that jQuery uses on http://swarm.jquery.org/ for making static clones of their git repositories before each build:
 
 ```bash
 #!/bin/bash
 
 # This script will make a static copy of a git repo in a new directory,
 # named after the commit hash, as a sibling directory of the git repository.
-# It also clears out other static copies older than 31 days.
+# It also clears out other static copies that are over 31 days old.
 #
 # @example:
 # This script is used as follows and MUST be ran from within the git repository directory
 # jqadmin@swarm-01:/myrepo/main$ /path/to/checkout-sha1.sh c3499c2729730a7f807efb8676a92dcb6f8a3f8f
-# will create static copy in "/myrepo/c3499c2729730a7f807efb8676a92dcb6f8a3f8f"
-# and (if existant) delete older copies
+# will create static copy into new dir "/myrepo/c3499c2729730a7f807efb8676a92dcb6f8a3f8f"
 
 dest=..
 
@@ -154,7 +153,7 @@ The [used programs](#p-techsum) are independent but work really well when put to
 The end result is as follows (note that this workflow is beyond theory, it is the reality for most jQuery projects right now!)
 
 1. **Commit**<br>Someone pushes a commit to the repository <small>(or in the case of a system based on GitHub pull-request or Gerrit merge-request, even when someone sends a patch)</small>
-1. **Build**<br>Jenkins will pick up on it and start a build ([example](http://swarm.jquery.org:8080/job/QUnit/120/)) and goes through the steps ([example](http://swarm.jquery.org:8080/job/QUnit/120/console)):
+1. **Build**<br>Jenkins will pick up on it and start a build ([example](http://swarm.jquery.org:8080/job/QUnit/119/)) and goes through the steps ([example](http://swarm.jquery.org:8080/job/QUnit/119/console)):
  * Execute any necessary building steps and/or run local tests (e.g. lint or qunit)
  * Submit job to TestSwarm (with node-testswarm)
  * Meanwhile, the cron testswarm-browserstack command will keep querying TestSwarm API and start up missing browsers and let them join the swarm, and stop no longer needed virtual machines.
