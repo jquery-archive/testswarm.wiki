@@ -1,9 +1,7 @@
 [jQuery Core Style Guidelines](http://docs.jquery.com/JQuery_Core_Style_Guidelines) apply unless otherwise noted.
 
 ## Strings
-Strings should always use double-quotes instead of single-quotes. This makes inline concatenation for simple strings easier and phrases like "Can't".
-
-The exception is strings that will end up in user output directly, for those we use single quotes (and double-quotes for HTML attributes). This way it is easily to recognize whether a string is only for internal use (or later put through escaping later), or whether it is directly intended for HTML output.
+Strings that will end up in user output directly should use single quotes (and double-quotes for HTML attributes).
 
 ## Naming
 Use lowerCamelCase when naming functions or variables.
