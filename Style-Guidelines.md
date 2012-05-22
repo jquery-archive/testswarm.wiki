@@ -49,7 +49,7 @@ Annotations in use:
 * `@var varName varType: description` PHP class member. Descriptions like "public" or "static" need not be put in the descriptions since those keywords should be right underneath this line in the actual member definition.
 * `@since softwareVersion` Since when something has been added to the software. Should mostly only be used on a file-level and for global functions. If multiple classes exist in a single file or if individual methods are added to a class later on, then the `@since` should be added to those methods individually as well. Otherwise they inherit from the file-wide annotations.
 * `@author developer` Same behavior as `@since`.
-* `@actionParam paramName paramType: description` Used above the `Action::doAction` methods to describe how the API should be used. Does not relate to the actual `Action::doAction` methods as those don't take any arguments. a `paramType` for the request can be:
+* `@actionParam paramType paramName: description` Used above the `Action::doAction` methods to describe how the API should be used. Does not relate to the actual `Action::doAction` methods as those don't take any arguments. a `paramType` for the request can be:
  * `string`
  * `int`: HTTP requests don't support integers natively, so this is just suggestive, but it indicates that PHP will retrieve them through `intval()`.
  * `array`: Numerical array like `paramName[]=..&paramName[]=..`.
@@ -61,8 +61,8 @@ Example for JavaScript:
 
 ```javascript
 /**
- * @param baz String: Description
- * @param quux Boolean
+ * @param String baz: Description
+ * @param Boolean quux
  * @return Array
  */
 function fooBar( baz, quux ) {
@@ -74,8 +74,8 @@ Example for PHP:
 <!-- actually PHP but Github-wiki doesn't support that highlight format yet, js looks pretty good -->
 ```javascript
 	/**
-	 * @param $context TestSwarmContext
-	 * @param $userAgent string: The raw User-Agent string.
+	 * @param TestSwarmContext $context
+	 * @param string $userAgent: The raw User-Agent string.
 	 * @return BrowserInfo
 	 */
 	public static function newFromContext( TestSwarmContext $context, $userAgent ) {
