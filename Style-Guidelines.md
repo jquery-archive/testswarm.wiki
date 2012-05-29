@@ -72,6 +72,7 @@ function fooBar( baz, quux ) {
 Example for PHP:
 
 ```php
+<?php
 	/**
 	 * @param TestSwarmContext $context
 	 * @param string $userAgent: The raw User-Agent string.
@@ -92,6 +93,7 @@ Example for PHP:
 Contrary to JavaScript, PHP has a dedicated syntax for `elseif`. Please use that instead of `else if`. They have [subtly different meanings](http://php.net/elseif):
  
 ```php
+<?php
 // This code using "else if":
 if ( $foo == 'bar' ) {
         echo 'Hello world';
