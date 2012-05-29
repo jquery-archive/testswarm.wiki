@@ -71,8 +71,7 @@ function fooBar( baz, quux ) {
 ```
 Example for PHP:
 
-<!-- actually PHP but Github-wiki doesn't support that highlight format yet, js looks pretty good -->
-```javascript
+```php
 	/**
 	 * @param TestSwarmContext $context
 	 * @param string $userAgent: The raw User-Agent string.
@@ -91,10 +90,8 @@ Example for PHP:
 ### if, else
 
 Contrary to JavaScript, PHP has a dedicated syntax for `elseif`. Please use that instead of `else if`. They have [subtly different meanings](http://php.net/elseif):
-
-<!-- actually PHP but Github-wiki doesn't support that highlight format yet, js looks pretty good -->
  
-```javascript
+```php
 // This code using "else if":
 if ( $foo == 'bar' ) {
         echo 'Hello world';
