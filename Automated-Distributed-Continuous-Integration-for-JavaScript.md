@@ -33,42 +33,44 @@ For example:
 <a name="h-static_clone"></a>
 ## Static clone
 
-Due to the asynchronous nature of TestSwarm it is important that tests are ran on a static copy of your source code, fixed on the version that it should be testing. Depending on your project there can be a few ways to do this. Here is an example for jQuery UI and MediaWiki.
+Due to the asynchronous nature of TestSwarm it is important that tests are ran on a static copy of your source code, fixed on the version that it should be testing. Depending on your project there can be a few ways to do this. Here is an example for jQuery and MediaWiki.
 
-### jQuery UI
-[jQuery UI](http://jqueryui.com/) only contains static files (static, e.g. there are no PHP files that are executed on-request by the webserver and no database installation needed). So making a static copy for this is very simple. All we do is copy the repository clone directory (except for the `.git` directory) into another directory that is named after the current commit ID.
+### jQuery
+[jQuery Core](http://jquery.com/) only contains static files (static, e.g. there are no PHP files that should be ran from a webserver or need database installation). So making a static copy for this is fairly straight forward. All we do is copy the repository directory (except for the `.git` folder) into another directory that is named after the current commit ID, and make is accessible from the web. That location is then submitted to TestSwarm so that all browser clients can run the tests.
 
-The following is a generic version of the script that jQuery uses on http://swarm.jquery.org/ for making static clones of their git repositories before each build:
+The following is an example of such a script to make a static copy. The script in particular is used by jQuery on http://swarm.jquery.org/ to make static clones of their git repositories after the "build" process is completed (e.g. concatenate all modules and produce the the raw and minified versions):
 
 ```bash
 #!/bin/bash
 
-# This script will make a static copy of a git repo in a new directory,
-# named after the commit hash, as a sibling directory of the git repository.
-# It also clears out other static copies that are over 31 days old.
+# Make a static clone the working copy of a Jenkins build
+# to a public directory for browser testing.
+# Also cleans clones older than 14 days
 #
-# @example:
-# This script is used as follows and MUST be ran from within the git repository directory
-# jqadmin@swarm-01:/myrepo/main$ /path/to/checkout-sha1.sh c3499c2729730a7f807efb8676a92dcb6f8a3f8f
-# will create static copy into new dir "/myrepo/c3499c2729730a7f807efb8676a92dcb6f8a3f8f"
+# Parameters:
+# $1: Publish target (absolute path, without "$1")
+# $2: ID to use for the static clone directory
+#
+# Usage:
+# From within the Jenkins working copy directory.
+#
+# version 3 (2012-06-07)
 
-dest=..
+dest=/srv/swarm.jquery.org/htdocs/build
 
-echo "Creating $dest/$1"
+echo "Creating a static clone of the current directory."
+echo "Group: $1"
+echo "Copy ID: $2"
 
 mkdir $dest/$1
+mkdir $dest/$1/$2
 
-echo "Checking out $1"
-git reset --hard HEAD
-git checkout $1
-git submodule update --init
+echo "Copying... to " $dest/$1/$2
+rsync -a --exclude=".git*" . $dest/$1/$2
 
-echo "Copying stuff over there"
-rsync -a --exclude=".git*" . $dest/$1
-
-echo "Killing 31-days-old copies"
-cd $dest
-find . -maxdepth 1 -ctime +31 | grep -v master | xargs rm -rf
+echo "Cleaning up outdated copies"
+cd $dest/$1
+find . -maxdepth 1 -ctime +14 | grep -v master | xargs rm -rf
 ```
 
 ### MediaWiki
@@ -97,21 +99,19 @@ The build for MediaWiki goes through several steps. Most steps are not related t
  * Branch Specifier: `master`
 * Build Triggers
  * [x] Build when a change is pushed to GitHub
-* Build<br>**This highly depends on your project. This example is for jQuery UI**
- * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery-ui example](https://github.com/jquery/jquery-ui/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `grunt.js` ([jquery-ui example](https://github.com/jquery/jquery-ui/blob/master/grunt.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: "`jshint` or `jslint`", "`csslint`", "`htmllint`", "running qunit in node" etc.<br>The `--no-color` option is to keep the output clean, since it is saved by Jenkins and displayed as plain text on the "build" page. 
+* Build<br>**This highly depends on your project. This example is for jQuery**
+ * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery example](https://github.com/jquery/jquery/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: "`jshint` or `jslint`", "`csslint`", "`htmllint`", "running qunit in node" etc.<br>The `--no-color` option is to keep the output clean, since it is saved by Jenkins and displayed as plain text on the "build" page. 
 ```bash
 npm install --color false
 grunt --no-color
 ```
  * Execute shell<br>This is making the static clone, more about that in the previous section.
 ```bash
-cd /srv/swarm.jquery.org/htdocs/git/jquery-ui/main
-git fetch
-/srv/swarm.jquery.org/checkout-sha.sh ${GIT_COMMIT}
+/srv/swarm.jquery.org/tools/jenkins-testswarm-static-copy.sh jquery ${GIT_COMMIT}
 ```
- * Execute shell<br>This executes the "testswarm" task as defined in `grunt.js` ([jquery-ui example](https://github.com/jquery/jquery-ui/blob/master/grunt.js#L338)). This task uses the `node-testswarm` module to create a request to the TestSwarm installation and creates a new job, using the current Jenkins build as the target. `testswarm-config.json` is not related to the `node-testswarm` module but used by jquery-ui's grunt.js to not hardcode or publish the private authTokens.
+ * Execute shell<br>This executes the "testswarm" task as defined in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js#L132)). This task uses the `node-testswarm` module to create a request to the TestSwarm installation and creates a new job, using the current Jenkins build as the target. `node-testswarm-config.json` is not related to the `node-testswarm` package itself, but is used by jquery's grunt.js to not hardcode configuration settings in the repository (and for private settings, such as authTokens).
 ```bash
-grunt --no-color testswarm:${GIT_COMMIT}:/srv/swarm.jquery.org/testswarm-config.json
+grunt --no-color testswarm:${GIT_COMMIT}:/srv/swarm.jquery.org/tools/node-testswarm-config.json
 ```
 * Post-build Actions
  * [x] IRC Notification (Channels: _optionally override the channels for this build from the main plugin config_)
