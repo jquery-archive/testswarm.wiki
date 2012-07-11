@@ -78,7 +78,7 @@ For example, in PHPUnit, there are annotations to indicate known "Broken" or "In
 * Optional
 * Content: Number
 
-Run-time in milliseconds.
+Total run-time of all containing assertions (in milliseconds). May or may not include execution time between, before and/or after assertions within the boundaries of the group. 
 
 #### 2.3.4 <code id="group.groups">groups</code>
 * Optional
@@ -90,9 +90,49 @@ Run-time in milliseconds.
 
 ### 2.4 Assertion
 
+#### 2.4.1 <code id="assertion.name">name</code>
+* Required
+* Content: Name String
+
+#### 2.4.2 <code id="assertion.source">source</code>
+* Optional
+* Content: Source Object
+
+#### 2.4.3 <code id="assertion.time">time</code>
+* Optional
+* Content: Number
+
+Run-time in milliseconds.
+
+#### 2.4.4 <code id="assertion.status">status</code>
+* Required
+* Content: String
+
+Summarizes the outcome of the assertion. Must be one of:
+* `pass`: The assertion passed as expected
+* `fail`: The assertion failed to meet the expected outcome
+
+No non-standard values allowed here.
+
+#### 2.4. <code id="assertion.result">result</code>
+* Optional
+* Content: Result Object
+
 ### 2.5 Source
 
+<!--
+#### 2.5. <code id="source."></code>
+* 
+* Content: 
+-->
+
 ### 2.6 Result
+
+<!--
+#### 2. <code id="."></code>
+* 
+* Content: 
+-->
 
 ### 2.7 Name
 
@@ -110,9 +150,3 @@ And similarly there may be multiple assertions with the same name. For example t
 * Group: FooBaz does not quuxify y
  * Assert: fb.quuxified matches expected state
  * Assert: ...
-
-<!--
-#### 2. <code id="."></code>
-* 
-* Content: 
--->
