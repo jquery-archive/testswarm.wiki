@@ -26,10 +26,7 @@ Both the `groups` and `assertions` properties are optional. This allows for usag
 
 #### 2.1.1 <code id="root.name">name</code>
 * Required
-* Content: String
-
-Free form text. Title of the test suite for display purposes. Must not be used for unique identification. May contain some kind of identification for human readers to identify a certain version of build, but does not have to.
-
+* Content: Name String
 
 #### 2.1.2 <code id="root.summary">summary</code>
 * Required
@@ -39,7 +36,7 @@ Free form text. Title of the test suite for display purposes. Must not be used f
 * Optional
 * Content: Number
 
-The total run-time of all assertions in this test suite. This sum should match the recursively calculated sum of all assertion times. However it does not have to match that sum. The root time may include execution time between assertions (like a setup or teardown for a group or the test suite as a whole) if a user chooses to do so. 
+The total run-time of all assertions in this test suite (in milliseconds). This sum should match the recursively calculated sum of all assertion times. However it does not have to match that sum. The root time may include execution time between assertions (like a setup or teardown for a group or the test suite as a whole) if a user chooses to do so. 
 
 #### 2.1.4 <code id="root.groups">groups</code>
 * Optional
@@ -69,11 +66,51 @@ For example, in PHPUnit, there are annotations to indicate known "Broken" or "In
 
 ### 2.3 Group
 
+#### 2.3.1 <code id="group.name">name</code>
+* Required
+* Content: Name String
+
+#### 2.3.2 <code id="group.summary">summary</code>
+* Required
+* Content: Summary Object 
+
+#### 2.3.3 <code id="group.time">time</code>
+* Optional
+* Content: Number
+
+Run-time in milliseconds.
+
+#### 2.3.4 <code id="group.groups">groups</code>
+* Optional
+* Content: Array containing Group objects
+
+#### 2.3.5 <code id="group.assertions">assertions</code>
+* Optional
+* Content: Array containing Assertion objects
+
 ### 2.4 Assertion
 
 ### 2.5 Source
 
 ### 2.6 Result
+
+### 2.7 Name
+
+Free form text. Title representing the object the property belongs to. Must not be used for unique identification. May contain some kind of identification for human readers to identify a certain version of build, but does not have to.
+
+For example, a test suite may be named like:
+* "ACME Project Test Suite"
+* "ACME 2.0-beta2 Test Suite"
+* "ACME 2.0 Test Suite (04708c0)"
+
+And similarly there may be multiple assertions with the same name. For example there could be a group of tests that tests an object in different ways after performing a certain operation. Then another test group could run those same group of assertion when doing a different operation:
+* Group: FooBar applies quuxification to x
+ * Assert: fb.quuxified matches expected state
+ * Assert: ...
+* Group: FooBaz does not quuxify y
+ * Assert: fb.quuxified matches expected state
+ * Assert: ...
+
 <!--
 #### 2. <code id="."></code>
 * 
