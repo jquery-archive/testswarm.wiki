@@ -208,3 +208,47 @@ result:
 
 
 -->
+
+
+<!-- 
+
+Example:
+
+{
+	"name": "Root name of test suite",
+	"summary": { "total": 59, "failed": 1 },
+	"time": 47,
+	"groups": [{
+		"name": "Module name",
+		"summary": { "total": 59, "failed": 1 },
+		"time": 46,
+		"groups": [{
+			"name": "Test name",
+			"summary": { "total": 11, "failed": 1 },
+			"time": 2,
+			"assertions": [{
+				"name": "FooBar applies quuxification to x",
+				"source": { "path": "http://ci.example.org/builds/foo/123/foo.bar.js", "line": 109 },
+				"time": 1,
+				"status": "pass"
+				
+			},{
+				"name": "FooBaz does not quuxify x",
+				"source": { "path": "http://ci.example.org/builds/foo/123/foo.baz.js", "line": 71 },
+				"time": 1,
+				"status": "fail"
+				"result": {
+					"type": "unequal",
+					"details": "Failed asserting that two strings are equal.\n--- Expected\n+++ Actual\n@@ @@\n-'bar'\n+'baz'\n"
+				}
+				
+			}]
+		}]
+	}],
+	"assertions": [{
+		"name": 'Some assertion not in any group',
+	}]
+}
+
+
+-->
