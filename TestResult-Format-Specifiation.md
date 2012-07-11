@@ -10,7 +10,11 @@
 ***
 ## 1. Introduction
 
-This document describes how the test results of a test suite should be represented. It is intended to be portable and flexible for usage in environments that use one or more test frameworks. This report can be transported between applications in various different formats (as long as they support nested key/value pairs, where a key can be any string, and a value a number, boolean, string, array or object). The recommended format, however, is JSON (see also [www.json.org](http://www.json.org/) / [RFC-4627](https://www.ietf.org/rfc/rfc4627.txt?number=4627)). This document will use the JSON format in examples.
+This document describes how the test results of a test suite should be represented. It is intended to be portable and flexible for usage in environments that use one or more test frameworks.
+
+This report can be transported between applications in various different formats (as long as they support nested key/value pairs, where a key can be any string, and a value a number, boolean, string, array or object). The recommended format, however, is JSON (see also [www.json.org](http://www.json.org/) / [RFC 4627](https://www.ietf.org/rfc/rfc4627.txt)). This document will use the JSON format in examples.
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt).
 
 ## 2. Structures
 The structure of a TestResult Report (hereafter referred to as "report") must have exactly one top-most group of key/value pairs (hereafter referred to as "objects" having "properties") that follows the specification for the "Root" structure, as specified in section 2.1 below.
