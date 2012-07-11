@@ -150,3 +150,61 @@ And similarly there may be multiple assertions with the same name. For example t
 * Group: FooBaz does not quuxify y
  * Assert: fb.quuxified matches expected state
  * Assert: ...
+
+<!---
+
+
+source:
+
+	path
+		[required] {String}
+		Full path to the source. Can be a filesystem path, URI or other
+		human-readable source identifier. Examples:
+		* /var/ci/builds/foo/123/FooBar.php
+		* http://ci.example.org/builds/foo/123/foo.bar.js
+		* chrome://console
+		* php://stdin
+
+	line
+		[required] {Number}
+		Line number within the source as identified by the 'path' property.
+
+
+result:
+
+	type
+		[required] {String}
+		Summarizes the type of assertion result.
+
+		Standard values:
+		- match: Actual return matched the expectation 
+		- mismatch: Actual return did not match the expectation 
+		- error: Could not be completed due to an error (e.g. uncaught exception)
+
+		This is primarily meant for display purposes, it should not be used
+		for aggregation or determination of whether an assertion failed the
+		test suite. Test frameworks may have non-passing outcomes that are
+		acceptable (e.g. a module of which the test suite is marked as
+		"incomplete" or "broken").
+
+		As such there is no hiearchy in this (one could consider error to be a
+		subset of mismatch). Non-standard values are allowed here, also.
+
+	details
+		[optional] {String}
+		Free-form text for detailing the assertion result for human reading.
+
+		Common:
+		For 'match': Dump or otherwise describe the expected and actual values.
+		For 'mismatch': Display a diff (if the assertion compares
+		strings). Or something like "The value was expected to be between 18 and
+		21, actual value: 22".
+		For 'error': Generate a complete stacktrace.
+
+		There are no restrictions to the detail contents, other than it being a
+		string. Though, displayers are recommended to display the result details
+		in a monospace font and preformatted context, to preserve whitespace and
+		character width alignment.
+
+
+-->
