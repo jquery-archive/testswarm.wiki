@@ -1,11 +1,12 @@
 Refer to [`./config/testswarm-defaults.ini`](https://github.com/jquery/testswarm/blob/master/config/testswarm-defaults.ini) for the default values of these settings.
 
+<span id="conf.general"></span>
 ## General settings
 ***NOTE***: Settings under section "general" are publicly retrievable through `api.php?action=info`.
 
 * `general.timezone` (string): Timezone that things should be displayed in. See also http://php.net/date_default_timezone_set.
 
-
+<span id="conf.database"></span>
 ## Database settings
 A MySQL connection will be established to specified host The database has to be set up before the application can be used. Refer to the README file for more information.
 
@@ -14,13 +15,13 @@ A MySQL connection will be established to specified host The database has to be 
 * `database.username`: Username to connect with to the above host must have permission on the above database to: `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
 * `database.password`: Password for the above username.
 
-
+<span id="conf.customMsg"></span>
 ## Customizable interface messages
 The `_html` or `_text` suffix indicates whether it is outputted as-is or html-escaped.
 
 * `customMsg.homeIntro_html`: Message outputted on the HomePage, wrapped in `<blockquote><p>..</p></blockquote>`. `$1` is replaced with an html-escaped value of `web.title`.
 
-
+<span id="conf.web"></span>
 ## Web Settings
 ***NOTE***: Settings under section "web" are publicly retrievable through `api.php?action=info`.
 
@@ -31,7 +32,7 @@ Settings for the web front-end (index.php)
 * `web.title`: Name for this TestSwarm instance. Will be used in the header of the site.
 * `web.ajaxUpdateInterval`: Number of seconds to wait between AJAX refreshes in web interface (such as the run results table on the Job page).
 
-
+<span id="conf.client"></span>
 ## Client settings
 ***NOTE***: Settings under section "client" are publicly retrievable through `api.php?action=info`.
 
@@ -47,18 +48,18 @@ Settings for the web front-end (index.php)
 * `client.requireRunToken` (boolean):  Whether joining the swarm to run tests requires a token or not. By default anyone can join the swarm without needing a token or a registered account. When enabling this, run the refreshRunToken.php script to generate a token that will then have to be passed as "`run_token`" for GetrunAction, SaverunAction and on RunPage.
 * `client.refreshControl` (number): Increasing this number will force all connected clients to refresh the window. Use this sparingly as a client will not be able to automatically reconnect if the refresh fails for whatever reason. When using AJAX to request new runs, there is a fallback, but for a complete refresh there is no catch.
 
-
+<span id="conf.storage"></span>
 ## Storage
 * `storage.cacheDir`: Which directory to use for caching. Should be readable/writeable and not executable from the web. Either outside the web root or protected by a restriction from `.htaccess`. As convenience "`$1`" will be replaced with the value of `$swarmInstallDir`.
 
-
+<span id="conf.browserSets"></span>
 ## BrowserSets
 ***NOTE***: You can add your own custom browserSets in your own config file. 
 
 * `browserSets.default`: Used for promotion on the home page of TestSwarm. Contains the the current, previous and next versions of all browsers (with the exception of IE and iOS).
 * `browserSets.currentDesktop`: The latest stable versions of desktop browsers.
 
-
+<span id="conf.debug"></span>
 ## Debugging
 * `debug.showExceptionDetails` (boolean): Wether to show exceptions in HTML output. By default Uncaught exceptions will be handled by PHP and cause a PHP Fatal error. Depending on your server settings these usually result in the request being aborted and the browser is given a HTTP 500 Internal Server Error (blank page unless [`display_errors`](http://www.php.net/manual/en/errorfunc.configuration.php#ini.display-errors) is on). TestSwarm catches these on a high level, and setting this to `true` will output the exception details.
 * `debug.phpErrorReporting` (boolean): If enabled, php errors of all levels will be shown. Note that will allow PHP to output E_NOTICE and E_WARN errors in unexpected places and cause invalid HTML or distorted pages.
