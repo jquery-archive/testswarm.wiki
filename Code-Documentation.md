@@ -4,7 +4,7 @@ TestSwarm (as of 1.0.0) is programmed in an [object-oriented](https://en.wikiped
 
 ### BrowserInfo
 
-Given a user agent string this class parses into an object and extracts information about the client. Such as browser name, version and operating system. It also tries to find the "TestSwarm user agent ID" from the `useragents.ini` file. We use the [phpbrowscap](https://github.com/garetjax/phpbrowscap) library for parsing.
+Given a user agent string this class parses into an object and extracts information about the client. Such as browser name, version and operating system. It also tries to find the "TestSwarm user agent ID", the key in a browserSet in `localSettings.json`. We use the [ua-parser](https://github.com/tobie/ua-parser) library for parsing.
 
 ### Database
 
