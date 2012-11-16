@@ -56,7 +56,7 @@ Settings for the web front-end (index.php)
 ## BrowserSets
 ***NOTE***: Define your own browserSets in the `localSettings` file. 
 
-[Example]9https://github.com/jquery/testswarm/blob/master/config/sample-localSettings.json#L11)
+[Example](https://github.com/jquery/testswarm/blob/master/config/sample-localSettings.json#L11)
 
 <span id="conf.debug"></span>
 ## Debugging
