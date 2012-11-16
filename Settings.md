@@ -1,4 +1,4 @@
-Refer to [`./config/testswarm-defaults.ini`](https://github.com/jquery/testswarm/blob/master/config/testswarm-defaults.ini) for the default values of these settings.
+Refer to [`./config/defaultSettings.json`](https://github.com/jquery/testswarm/blob/master/config/defaultSettings.json) for the default values of these settings.
 
 <span id="conf.general"></span>
 ## General settings
@@ -54,10 +54,9 @@ Settings for the web front-end (index.php)
 
 <span id="conf.browserSets"></span>
 ## BrowserSets
-***NOTE***: You can add your own custom browserSets in your own config file. 
+***NOTE***: Define your own browserSets in the `localSettings` file. 
 
-* `browserSets.default`: Used for promotion on the home page of TestSwarm. Contains the the current, previous and next versions of all browsers (with the exception of IE and iOS).
-* `browserSets.currentDesktop`: The latest stable versions of desktop browsers.
+[Example]9https://github.com/jquery/testswarm/blob/master/config/sample-localSettings.json#L11)
 
 <span id="conf.debug"></span>
 ## Debugging
