@@ -101,7 +101,7 @@ The build for MediaWiki goes through several steps. Most steps are not related t
 * Build Triggers
  * [x] Build when a change is pushed to GitHub
 * Build<br>**This highly depends on your project. This example is for jQuery**
- * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery example](https://github.com/jquery/jquery/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: "`jshint` or `jslint`", "`csslint`", "`htmllint`", "running qunit in node" etc. 
+ * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery example](https://github.com/jquery/jquery/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: `jshint` or `jslint`, `csslint`, `htmllint`, "running qunit in phantomjs" etc. 
 ```bash
 npm install
 grunt
@@ -138,13 +138,9 @@ Last but not least there are a few things that should happen frequently but have
 Using the [BrowserStack API](https://github.com/browserstack/api) and the [TestSwarm API](https://github.com/jquery/testswarm/wiki/API) it becomes very easy to keep an eye on the swarm and see which browsers are needed, and fill the swarm with the appropriate browsers by instantly creating new virtual machines with the correct OS/browser/browser-version combination and pointing the browser to the TestSwarm run page. This last sentence sounds like a lot of work, but it couldn't be simpler with the BrowserStack API and the [testswarm-browserstack](https://github.com/clarkbox/testswarm-browserstack/) module.
 
 * Install this module ([readme](https://github.com/clarkbox/testswarm-browserstack#readme))
-* Make a copy of [testswarm-browserstack.run-sample.sh](https://github.com/clarkbox/testswarm-browserstack/blob/master/testswarm-browserstack.run-sample.sh) as `testswarm-browserstack.run.sh`
-* Fill in the variables (swarm location, swarm run page, browserstack credentials)
-* Add to crontab:
-
-```cron
-*/2 * * * * /path/to/testswarm-browserstack/testswarm-browserstack.run.sh > /dev/null 2>&1
-```
+* Copy [sample-config.json](https://github.com/clarkbox/testswarm-browserstack/blob/master/sample-config.json) to `config.json` and fill in the variables (swarm location, swarm run page, browserstack credentials).
+* Copy [sample-run.sh](https://github.com/clarkbox/testswarm-browserstack/blob/master/sample-run.sh) to `run.sh`
+* Add to crontab.
 
 With just that, every 2 minutes the testswarm-browserstack module will query the TestSwarm API to see which browsers have pending runs, query the BrowserStack API with your credentials and check which browsers are running. Then it will terminate no longer needed browsers, and where not already, start additional browsers to join the swarm.
 <a name="h-end_result"></a>
