@@ -21,6 +21,7 @@ The following prerequisites are assumed to be installed already (this document d
  * [Github Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Github+Plugin)
  * [Instant Messaging Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Instant+Messaging+Plugin)
  * [IRC Plugin](https://wiki.jenkins-ci.org/display/JENKINS/IRC+Plugin)
+ * [AnsiColor Plugin](https://wiki.jenkins-ci.org/display/JENKINS/AnsiColor+Plugin)
 * Account at BrowserStack (required to use the [BrowserStack API](http://www.browserstack.com/automated-browser-testing-api))
 
 Note that none of these are claimed to be the "ultimate" tool. They all have alternatives and competitors.
@@ -100,10 +101,10 @@ The build for MediaWiki goes through several steps. Most steps are not related t
 * Build Triggers
  * [x] Build when a change is pushed to GitHub
 * Build<br>**This highly depends on your project. This example is for jQuery**
- * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery example](https://github.com/jquery/jquery/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: "`jshint` or `jslint`", "`csslint`", "`htmllint`", "running qunit in node" etc.<br>The `--no-color` option is to keep the output clean, since it is saved by Jenkins and displayed as plain text on the "build" page. 
+ * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery example](https://github.com/jquery/jquery/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: "`jshint` or `jslint`", "`csslint`", "`htmllint`", "running qunit in node" etc. 
 ```bash
-npm install --color false
-grunt --no-color
+npm install
+grunt
 ```
  * Execute shell<br>This is making the static clone, more about that in the previous section.
 ```bash
@@ -111,7 +112,7 @@ grunt --no-color
 ```
  * Execute shell<br>This executes the "testswarm" task as defined in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js#L132)). This task uses the `node-testswarm` module to create a request to the TestSwarm installation and creates a new job, using the current Jenkins build as the target. `node-testswarm-config.json` is not related to the `node-testswarm` package itself, but is used by jquery's grunt.js to not hardcode configuration settings in the repository (and for private settings, such as authTokens).
 ```bash
-grunt --no-color testswarm:${GIT_COMMIT}:/srv/swarm.jquery.org/tools/node-testswarm-config.json
+grunt testswarm:${GIT_COMMIT}:/srv/swarm.jquery.org/tools/node-testswarm-config.json
 ```
 * Post-build Actions
  * [x] IRC Notification (Channels: _optionally override the channels for this build from the main plugin config_)
