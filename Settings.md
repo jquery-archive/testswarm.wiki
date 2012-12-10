@@ -8,7 +8,7 @@ Refer to [`./config/defaultSettings.json`](https://github.com/jquery/testswarm/b
 
 <span id="conf.database"></span>
 ## Database settings
-A MySQL connection will be established to specified host The database has to be set up before the application can be used. Refer to the README file for more information.
+A MySQL connection will be established to specified host. The database has to be set up before the application can be used. Refer to the README for more information.
 
 * `database.host`: Hostname of MySQL server to connect to.
 * `database.database`: Name of the database to use.
