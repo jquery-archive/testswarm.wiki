@@ -20,7 +20,7 @@ The above and other classes are lazy loaded when they are needed. Both the class
 
 ### Action
 
-The base class for all actions. Actions are the front-end independent logic. Pages and APIs use these to get the information in a structured format.
+The base class for all actions. Actions are the logic independent from the front-end. Pages and the API both use these to get the information in a structured format.
 
 ### Page
 
