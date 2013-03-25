@@ -101,7 +101,7 @@ The build for MediaWiki goes through several steps. Most steps are not related t
 * Build Triggers
  * [x] Build when a change is pushed to GitHub
 * Build<br>**This highly depends on your project. This example is for jQuery**
- * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery example](https://github.com/jquery/jquery/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: `jshint` or `jslint`, `csslint`, `htmllint`, "running qunit in phantomjs" etc. 
+ * Execute shell<br>- installs the dependencies of your project as specified in `package.json` ([jquery example](https://github.com/jquery/jquery/blob/master/package.json))<br>- executes the main building proces and testing procedure as specified in `Gruntfile.js` ([jquery example](https://github.com/jquery/jquery/blob/master/Gruntfile.js)).<br>If your only test is TestSwarm, then this "grunt" step is redundant. Examples of things that could be in this "grunt" step are: `jshint` or `jslint`, `csslint`, `htmllint`, "running qunit in phantomjs" etc. 
 ```bash
 npm install
 grunt
@@ -110,7 +110,7 @@ grunt
 ```bash
 /srv/swarm.jquery.org/tools/jenkins-testswarm-static-copy.sh jquery ${GIT_COMMIT}
 ```
- * Execute shell<br>This executes the "testswarm" task as defined in `grunt.js` ([jquery example](https://github.com/jquery/jquery/blob/master/grunt.js#L132)). This task uses the `node-testswarm` module to create a request to the TestSwarm installation and creates a new job, using the current Jenkins build as the target. `node-testswarm-config.json` is not related to the `node-testswarm` package itself, but is used by jquery's grunt.js to not hardcode configuration settings in the repository (and for private settings, such as authTokens).
+ * Execute shell<br>This executes the "testswarm" task as defined in `Gruntfile.js` ([jquery example](https://github.com/jquery/jquery/blob/master/Gruntfile.js#L111)). This task uses the `node-testswarm` module to create a request to the TestSwarm installation and creates a new job, using the current Jenkins build as the target. `node-testswarm-config.json` is not related to the `node-testswarm` package itself, but is used by jquery's Gruntfile.js to not hardcode configuration settings in the repository (and for private settings, such as authTokens).
 ```bash
 grunt testswarm:${GIT_COMMIT}:/srv/swarm.jquery.org/tools/node-testswarm-config.json
 ```
