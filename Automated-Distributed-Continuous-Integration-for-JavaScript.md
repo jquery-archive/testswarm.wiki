@@ -55,7 +55,7 @@ The following is an example of such a script to make a static copy. The script i
 # Usage:
 # From within the Jenkins working copy directory.
 #
-# version 3 (2012-06-07)
+# version 4 (2013-04-03)
 
 dest=/srv/swarm.jquery.org/htdocs/build
 
@@ -63,15 +63,14 @@ echo "Creating a static clone of the current directory."
 echo "Group: $1"
 echo "Copy ID: $2"
 
-mkdir $dest/$1
-mkdir $dest/$1/$2
+mkdir -p $dest/$1/$2
 
 echo "Copying... to " $dest/$1/$2
 rsync -a --exclude=".git*" . $dest/$1/$2
 
 echo "Cleaning up outdated copies"
 cd $dest/$1
-find . -maxdepth 1 -ctime +14 | grep -v master | xargs rm -rf
+find . -maxdepth 1 -ctime +14 | grep -v -P '^(master|\.)$' | xargs rm -rf
 ```
 
 ### MediaWiki
