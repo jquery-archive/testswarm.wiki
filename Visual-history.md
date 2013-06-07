@@ -1,4 +1,4 @@
-## v1.0.0-alpha
+## v1.0.0-alpha (build 2012-11-17)
 
 ### Index page
 ![Index page of TestSwarm v1.0.0-alpha](http://i.imgur.com/Fl6hw.png)
