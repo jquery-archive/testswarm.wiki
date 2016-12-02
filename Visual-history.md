@@ -1,3 +1,24 @@
+## v1.0.0-alpha (build 2013-06)
+
+### Index page
+![Screenshot](https://i.imgur.com/OMa1Ddq.png)
+
+### Projects page
+![Screenshot](https://i.imgur.com/O270PlH.png)
+
+### Project page
+![Screenshot](https://i.imgur.com/RxlqYPQ.png)
+
+### Job page
+![Screenshot](https://i.imgur.com/wXsEImc.png)
+
+### Client page
+![Screenshot](https://i.imgur.com/TBVaZi3.png)
+
+### Result page
+![Screenshot](https://i.imgur.com/Gem3dqP.png)
+![Screenshot](https://i.imgur.com/0uEnysg.png)
+
 ## v1.0.0-alpha (build 2012-11)
 
 ### Index page
