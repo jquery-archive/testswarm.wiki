@@ -40,3 +40,12 @@ Primary instance of the `TestSwarmContext` class. Should be used as little as po
 
 ## Settings
 See [[Settings]] page.
+
+## Database schema
+
+* **projects** - Identification and authentication for projects that submit jobs.
+* **clients** - Client sessions. Each session stores a freeform name and User-Agent string.
+* **jobs** - Jobs created by a project. Each job has a freeform name. When jobs are created, they also describe a list of runs (name and url), and list of browsers in which each test suite should be run. (linked: `projects.id`)
+* **runs** - The run names and urls submitted as part of the job. (linked: `jobs.id`)
+* **run_useragent** - State for each of the runs for each of the requested browsers. Has a nullable field pointing to the stored result in the `runresults` table. If a run is requested to re-try in case of test failure (or manually reset from the web interface), then fields in this table will be reset to their initial value. (linked: `runs.id`, `runresults.id`)
+* **runresults** - Each result from a client that tested a run. There may be multiple results for the same run as jobs may specify a number of retries. Jobs may also be manually reset from the web interface. Old results are kept and permalinks to it will continue to work. (linked: `runs.id`, `clients.id`)
