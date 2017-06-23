@@ -15,7 +15,7 @@ TestSwarm provides distributed continuous integration testing for JavaScript. It
 
 * [JavaScript Testing Does Not Scale](http://ejohn.org/blog/javascript-testing-does-not-scale/), post by John Resig (20 March 2009)
 * [Games, Performance, TestSwarm](http://ejohn.org/blog/jsconf-talk-games-performance-testswarm/), 3-part JSConf talk by John Resig (30 June 2009)
-* [Test Swarm Walkthrough](http://www.vimeo.com/6281121), video on Vimeo by John Resig (26 August 2009)
+* [TestSwarm Walkthrough](http://www.vimeo.com/6281121), video on Vimeo by John Resig (26 August 2009)
 
 ## Philosophy
 
