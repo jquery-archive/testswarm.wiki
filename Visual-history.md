@@ -4,12 +4,12 @@
 | Page | Screenshot
 |---|---
 | Index page | [<img src="https://i.imgur.com/q0k8F0l.png" height="150">](https://i.imgur.com/q0k8F0l.png) [<img src="https://i.imgur.com/OMa1Ddq.png" height="150">](https://i.imgur.com/OMa1Ddq.png)
+| Clients page | [<img src="https://i.imgur.com/W96ld90.png" height="200">](https://i.imgur.com/W96ld90.png) [<img src="https://i.imgur.com/YLiySma.png" height="150">](https://i.imgur.com/YLiySma.png)
+| Result page | [<img src="https://i.imgur.com/Gem3dqP.png" height="200">](https://i.imgur.com/Gem3dqP.png)   [<img src="https://i.imgur.com/0uEnysg.png" height="200">](https://i.imgur.com/0uEnysg.png)
+| Job page | [<img src="https://i.imgur.com/wXsEImc.png" height="200">](https://i.imgur.com/wXsEImc.png)
+| Project page | [<img src="https://i.imgur.com/RxlqYPQ.png" height="200">](https://i.imgur.com/RxlqYPQ.png)
 | Projects page| [<img src="https://i.imgur.com/O270PlH.png" height="150">](https://i.imgur.com/O270PlH.png)
-| Project page | [<img src="https://i.imgur.com/RxlqYPQ.png" height="150">](https://i.imgur.com/RxlqYPQ.png)
-| Job page | [<img src="https://i.imgur.com/wXsEImc.png" height="150">](https://i.imgur.com/wXsEImc.png)
-| Clients page | [<img src="https://i.imgur.com/YLiySma.png" height="150">](https://i.imgur.com/YLiySma.png) [<img src="https://i.imgur.com/W96ld90.png" height="150">](https://i.imgur.com/W96ld90.png)
 | Client page | [<img src="https://i.imgur.com/TBVaZi3.png" height="150">](https://i.imgur.com/TBVaZi3.png)
-| Result page | [<img src="https://i.imgur.com/Gem3dqP.png" height="150">](https://i.imgur.com/Gem3dqP.png)   [<img src="https://i.imgur.com/0uEnysg.png" height="150">](https://i.imgur.com/0uEnysg.png)
 
 ## v1.0.0-alpha (build 2012-11)
 
