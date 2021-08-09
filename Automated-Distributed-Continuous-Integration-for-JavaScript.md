@@ -75,7 +75,7 @@ find . -mindepth 1 -maxdepth 1 -ctime +14 | grep -v master | xargs rm -rf
 
 ### MediaWiki
 
-If your project is more of a web application that contains PHP files and requires actually being "installed" in order to run the test suite, then this example (based on [MediaWIki](https://www.mediawiki.org/)) may be more helpful. MediaWiki is maintained in a Git repository managed by a Gerrit install at the [Wikimedia Foundation](https://www.wikimedia.org/). All commits are reviewed and tested before being merged into master. More about that:
+If your project is more of a web application that contains PHP files and requires actually being "installed" in order to run the test suite, then this example (based on [MediaWiki](https://www.mediawiki.org/)) may be more helpful. MediaWiki is maintained in a Git repository managed by a Gerrit install at the [Wikimedia Foundation](https://www.wikimedia.org/). All commits are reviewed and tested before being merged into master. More about that:
 * [Gerrit Code Review](https://code.google.com/p/gerrit/)
 * [Gerrit Trigger](https://wiki.jenkins-ci.org/display/JENKINS/Gerrit+Trigger) (Jenkins plugin)
 
